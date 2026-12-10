@@ -1,4 +1,4 @@
-# Echoes upon Terra (v1.0.0)
+# Echoes upon Terra (v1.0.1)
 
 **Play Now (Free in Browser):** https://manii222.github.io/echoes-upon-terra/  
 **itch.io:** https://manii222.itch.io/echoes-upon-terra  
@@ -7,6 +7,10 @@
 > **Play Tips:**
 > - Free to play directly in your browser (TH / EN bilingual).
 > - Your save is stored locally in your browser — you can **Export / Import Save** anytime via `Menu → Settings`.
+
+## Changelog
+- **v1.0.1** — Minor bug fixes (fixed browser freeze / MutationObserver loop on end screen & EN localization sweep; 100% save compatible with `v1.0.0`)
+- **v1.0.0** — Released (Public Launch)
 
 ---
 
