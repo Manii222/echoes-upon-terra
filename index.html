@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Echoes upon Terra</title>
+  <meta name="description" content="Echoes upon Terra — เกมจำลองชีวิตบนผืนแผ่นดินเทอร์ร่าในสไตล์ PRTS Tactical Terminal เลือกภูมิภาคเกิด เผชิญภัยพิบัติออริจิเนียม สร้างสายสัมพันธ์ และจารึกบันทึกชีวิตของคุณเอง">
+  <meta property="og:title" content="Echoes upon Terra">
+  <meta property="og:description" content="เกมจำลองชีวิตบนผืนแผ่นดินเทอร์ร่าในสไตล์ PRTS Tactical Terminal เลือกภูมิภาคเกิด เผชิญภัยพิบัติออริจิเนียม สร้างสายสัมพันธ์ และจารึกบันทึกชีวิตของคุณเอง">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../assets/region/victoria.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Echoes upon Terra">
+  <meta name="twitter:description" content="เกมจำลองชีวิตบนผืนแผ่นดินเทอร์ร่าในสไตล์ PRTS Tactical Terminal เลือกภูมิภาคเกิด เผชิญภัยพิบัติออริจิเนียม สร้างสายสัมพันธ์ และจารึกบันทึกชีวิตของคุณเอง">
+  <meta name="twitter:image" content="../assets/region/victoria.webp">
+  <link rel="icon" href="assets/ui/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="assets/ui/favicon-32.png?v=3" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/ui/favicon-180.png?v=3" sizes="180x180">
+  <link rel="stylesheet" href="core_v2/v2_core.css?v=1.0.0">
+  <link rel="stylesheet" href="upgrade.css?v=1.0.0">
+  <link rel="stylesheet" href="timo_theme.css?v=1.0.0">
+  <link rel="stylesheet" href="sys_home_setup.css?v=1.0.0">
+  <link rel="stylesheet" href="sys_life_ui.css?v=1.0.0">
+  <link rel="stylesheet" href="sys_tactical_feed.css?v=1.0.0">
+</head>
+<body>
+  <div id="app">
+
+    <section id="scr-load" class="scr" aria-label="กำลังเชื่อมต่อระบบ PRTS">
+      <div class="ak-load-top">
+        <div class="ak-load-meta">
+          <span class="ak-load-pill">PRTS // ECHOES UPON TERRA</span>
+          <span class="ak-load-ver">Ver:1.0.0</span>
+        </div>
+        <span class="ak-load-skip-hint" data-i18n="ui.load.skip">แตะเพื่อข้าม</span>
+      </div>
+      <div class="ak-load-stage">
+        <img id="load-bg-img" class="ak-load-bg" src="assets/region/victoria.webp" alt="Terra Scenery">
+        <div class="ak-load-scrim"></div>
+        <div class="ak-load-tip">
+          <div id="load-tip-title" class="ak-load-tip-title">Victorian Empire</div>
+          <p id="load-tip-body" class="ak-load-tip-body">ดินแดนอันอุดมสมบูรณ์ใจกลางทวีปเทอร์ร่า ปกครองโดยเหล่าดยุคและราชวงศ์เดรโก–อัสลาน</p>
+        </div>
+        <div class="ak-load-progress">
+          <i id="boot-bar-fill"></i>
+        </div>
+      </div>
+      <div class="ak-load-bot">
+        <div id="boot-pct" class="ak-load-pct">0 %</div>
+        <div class="ak-load-status-row">
+          <span class="ak-load-spinner" aria-hidden="true"></span>
+          <span id="boot-status" class="ak-load-status">Initializing PRTS neural link...</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="scr-home" class="scr" hidden aria-label="หน้าแรก">
+      <header class="home-topbar">
+        <div class="home-brand">
+          <span class="home-brand-dot" aria-hidden="true"></span>
+          <span class="home-brand-code">PRTS // ECHOES UPON TERRA</span>
+        </div>
+        <div class="home-top-actions">
+          <div class="ak-lang-switch" role="group" aria-label="สลับภาษา / Language">
+            <button type="button" class="ak-lang-btn on" data-set-lang="th" aria-pressed="true">TH</button>
+            <span class="ak-lang-sep" aria-hidden="true">|</span>
+            <button type="button" class="ak-lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" data-open-menu="settings" data-i18n="ui.home.settings">ตั้งค่า</button>
+          <button type="button" data-open-menu="about" data-i18n="ui.home.about">เกี่ยวกับ &amp; เครดิต</button>
+        </div>
+      </header>
+
+      <main class="home-center">
+        <div>
+          <div class="home-hero-eyebrow">RHODES ISLAND TACTICAL ARCHIVE</div>
+          <h1 class="home-hero-title">Echoes upon <span>Terra</span></h1>
+          <p class="home-hero-desc" data-i18n="ui.home.desc">
+            เริ่มต้นชีวิตใหม่บนผืนแผ่นดินเทอร์ร่า เลือกภูมิภาคเกิด เผชิญภัยพิบัติออริจิเนียม
+            สร้างสายสัมพันธ์ และขีดเขียนบันทึกชีวิตของคุณเองผ่านเทอร์มินัล PRTS
+          </p>
+          <div class="prts-brief-box">
+            <div class="prts-brief-label">PRTS TERMINAL BRIEFING</div>
+            <p id="cl-line" data-i18n="ui.home.briefing">ระบบ PRTS พร้อมเชื่อมต่อ — เลือก "เริ่มจำลองชีวิตใหม่" เพื่อเข้าสู่แผนที่ยุทธวิธีเทอร์ร่า</p>
+          </div>
+        </div>
+
+        <div class="home-actions-col">
+          <button type="button" id="tile-sim">
+            <span class="tile-sim-tag">SIMULATION // START</span>
+            <span class="tile-sim-main" data-i18n="ui.home.start">เริ่มจำลองชีวิตใหม่</span>
+            <span class="tile-sim-sub" data-i18n="ui.home.start_sub">เปิดแผนที่ Tactical Hex เลือกถิ่นกำเนิดบนเทอร์ร่า</span>
+          </button>
+
+          <button type="button" id="btn-continue" class="home-side-btn" hidden>
+            <span data-i18n="ui.home.continue">ดำเนินชีวิตต่อ</span>
+            <small>RESUME</small>
+          </button>
+
+          <button type="button" class="home-side-btn" data-open-menu="settings">
+            <span data-i18n="ui.home.config">ตั้งค่าระบบ PRTS</span>
+            <small>CONFIG</small>
+          </button>
+
+          <button type="button" class="home-side-btn" data-open-menu="about">
+            <span data-i18n="ui.home.about_btn">เกี่ยวกับผลงาน &amp; เครดิต</span>
+            <small>ABOUT</small>
+          </button>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <span data-i18n="ui.home.footer">Echoes upon Terra · โปรเจกต์แฟนเมด Arknights ไม่แสวงหากำไร</span>
+        <span class="mono">PRTS-OS // v1.0.0</span>
+      </footer>
+    </section>
+
+    <section id="scr-map" class="scr" hidden aria-label="แผนที่ยุทธวิธีเทอร์ร่า">
+      <canvas id="map-canvas" aria-label="แผนที่ประเทศเทอร์ร่า"></canvas>
+
+      <header id="map-head">
+        <div class="map-head-left">
+          <button type="button" id="map-btn-back" class="btn-ghost" data-go="scr-setup" data-i18n="ui.map.back">← ตั้งค่ารอบเล่น</button>
+          <div class="map-target-info">
+            <span id="target-en">SECTOR // VICTORIA</span>
+            <span id="target-ja">วิกตอเรีย</span>
+          </div>
+        </div>
+        <div class="map-head-right">
+          <span id="map-birth-badge" class="map-birth-badge" data-i18n="ui.map.birth_random">🎲 สุ่มสถานที่เกิด</span>
+          <button type="button" id="btn-reroll" class="btn-ghost" data-i18n="ui.map.reroll">สุ่มภูมิภาค</button>
+        </div>
+      </header>
+
+      <aside id="region-card" aria-label="รายละเอียดภูมิภาคที่เลือก">
+        <div class="rc-banner-wrap">
+          <img id="rc-banner" class="rc-banner" src="assets/region/victoria.webp" alt="Region scenery">
+        </div>
+        <div class="rc-header">
+          <img id="rc-emblem" class="rc-emblem" src="assets/timo_emblems/victoria.webp" alt="Emblem">
+          <div>
+            <h2 id="rc-title">วิกตอเรีย</h2>
+            <div id="rc-sub" class="rc-sub">VICTORIA</div>
+          </div>
+        </div>
+        <p id="rc-desc" class="rc-desc" data-i18n="ui.map.desc_default">คลิกบนแผนที่เพื่อเลือกภูมิภาคเกิดบนเทอร์ร่า หรือกดสุ่มภูมิภาค</p>
+        <div class="rc-actions">
+          <button type="button" id="btn-born" class="btn-primary" data-i18n="ui.map.born_here">ถือกำเนิดที่นี่</button>
+          <button type="button" id="btn-enter" class="btn-ghost" data-i18n="ui.map.enter_now">เข้าสู่ชีวิตทันที</button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="scr-life" class="scr" hidden aria-label="หน้าจำลองชีวิต">
+      <div id="life-bg" aria-hidden="true"></div>
+
+      <header class="life-top">
+        <nav class="ak-nav" aria-label="นำทางหลัก">
+          <button type="button" data-go="scr-home" data-i18n="ui.topbar.home">หน้าแรก</button>
+          <button type="button" data-open-menu="settings" data-i18n="ui.topbar.menu">เมนู</button>
+          <div class="ak-lang-switch ak-lang-switch-compact" role="group" aria-label="สลับภาษา / Language">
+            <button type="button" class="ak-lang-btn on" data-set-lang="th" aria-pressed="true">TH</button>
+            <span class="ak-lang-sep" aria-hidden="true">|</span>
+            <button type="button" class="ak-lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </nav>
+
+        <div class="clock">
+          <span id="clk-age">0 ปี</span>
+          <span id="clk-year">ปีเทอร์ร่า 1096</span>
+          <span id="clk-stage">วัยทารก</span>
+        </div>
+
+        <div class="life-controls">
+          <div class="speed" role="group" aria-label="ความเร็วเวลา">
+            <button type="button" data-spd="1" class="on">1x</button>
+            <button type="button" data-spd="3">3x</button>
+            <button type="button" data-spd="10">10x</button>
+            <button type="button" data-spd="30">30x</button>
+          </div>
+          <button type="button" id="btn-pause" class="ctrl-btn" data-i18n="ui.life.pause">หยุด</button>
+          <button type="button" id="btn-skip" class="ctrl-btn" data-i18n="ui.life.skip_year">ข้าม 1 ปี</button>
+          <button type="button" id="btn-auto" class="ctrl-btn" data-i18n="ui.life.auto">อัตโนมัติ</button>
+        </div>
+      </header>
+
+      <div class="life-grid">
+        <aside class="id-pane" aria-label="ข้อมูลประจำตัว">
+          <div class="id-scroll">
+            <div id="idcard"></div>
+            <div class="peers-section">
+              <h3 class="peers-title" data-i18n="ui.life.bonds_title">FAMILY &amp; BONDS // ครอบครัวและคนใกล้ชิด</h3>
+              <div id="peers-live"></div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="log-pane" aria-label="บันทึกเหตุการณ์ชีวิต">
+          <div class="pane-h">
+            <span class="pane-h-title" data-i18n="ui.life.log_title">LIFE LOG // บันทึกชีวิต</span>
+            <span id="place-tag">เทอร์ร่า</span>
+          </div>
+          <div class="yr-gauge"><i id="yr-bar"></i></div>
+          <div id="log-scroll">
+            <ul id="log"></ul>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section id="scr-end" class="scr" hidden aria-label="สรุปชีวิต">
+      <div id="end-bg" aria-hidden="true"></div>
+      <div class="end-wrap">
+        <div id="final"></div>
+        <div class="end-actions">
+          <button type="button" id="btn-again" class="btn-primary" data-i18n="ui.end.again">เริ่มต้นชีวิตใหม่</button>
+          <button type="button" id="btn-shared" class="btn-ghost" data-i18n="ui.end.copy_log">คัดลอกบันทึกชีวิต</button>
+          <button type="button" class="btn-ghost" data-go="scr-home" data-i18n="ui.end.home">กลับหน้าแรก</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="pop" hidden role="dialog" aria-modal="true" aria-label="เหตุการณ์ตัดสินใจ">
+      <div id="decision" hidden></div>
+    </div>
+
+    <div id="menu" hidden role="dialog" aria-modal="true" aria-label="เมนูระบบและเกี่ยวกับ">
+      <div class="menu-box">
+        <div class="menu-head">
+          <div class="menu-tabs">
+            <button type="button" data-mtab="settings" class="on" data-i18n="ui.menu.tab_settings">ตั้งค่าระบบ</button>
+            <button type="button" data-mtab="about" data-i18n="ui.menu.tab_about">เกี่ยวกับ &amp; เครดิต</button>
+          </div>
+          <button type="button" id="menu-close" data-i18n="ui.menu.close">ปิด</button>
+        </div>
+
+        <div class="menu-body">
+          <div data-mpane="settings">
+            <div class="setting-row">
+              <span data-i18n="ui.settings.language">ภาษา / Language</span>
+              <div class="ak-lang-switch" role="group" aria-label="สลับภาษา / Language">
+                <button type="button" class="ak-lang-btn on" data-set-lang="th" aria-pressed="true">TH</button>
+                <span class="ak-lang-sep" aria-hidden="true">|</span>
+                <button type="button" class="ak-lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <label for="opt-mode" data-i18n="ui.settings.mode">โหมดการจำลอง</label>
+              <select id="opt-mode">
+                <option value="normal" data-i18n="ui.settings.mode_normal">ปกติ (Standard)</option>
+                <option value="hard" data-i18n="ui.settings.mode_hard">เข้มข้น (Hard)</option>
+                <option value="story" data-i18n="ui.settings.mode_story">เน้นเนื้อเรื่อง (Narrative)</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="opt-auto" data-i18n="ui.settings.auto_choice">ตัดสินใจอัตโนมัติ (Auto-Choice)</label>
+              <input type="checkbox" id="opt-auto">
+            </div>
+            <div class="setting-row">
+              <label for="opt-fx" data-i18n="ui.settings.fx">เอฟเฟกต์แอนิเมชันแผนที่และหน้าจอ</label>
+              <input type="checkbox" id="opt-fx" checked>
+            </div>
+            <div class="setting-row">
+              <label for="opt-analytics" data-i18n="ui.settings.analytics">ส่งสถิติการเล่นแบบไม่ระบุตัวตน (เมื่อเล่นออนไลน์)</label>
+              <input type="checkbox" id="opt-analytics" checked>
+            </div>
+          </div>
+
+          <div data-mpane="about" hidden>
+            <div class="credit-card">
+              <h3 data-i18n="ui.credits.disclaimer_title">1. คำชี้แจงผลงานแฟนเมด Arknights (ไม่แสวงหากำไร)</h3>
+              <p data-i18n-html="ui.credits.disclaimer_body">
+                เกมจำลองชีวิตนี้เป็นผลงานแฟนเมดที่ไม่เป็นทางการและไม่แสวงหากำไรใดๆ
+                สร้างขึ้นเพื่อความบันเทิงของแฟนเกม <strong>Arknights</strong> เท่านั้น
+                ลิขสิทธิ์ตัวละคร โลก เรื่องราว และเครื่องหมายการค้าทั้งหมดเป็นของ
+                <strong>Hypergryph / Studio Montagne / Yostar</strong>
+              </p>
+            </div>
+
+            <div class="credit-card">
+              <h3 data-i18n="ui.credits.inspiration_title">2. แรงบันดาลใจ</h3>
+              <p data-i18n-html="ui.credits.inspiration_body">
+                ได้แรงบันดาลใจจาก <strong>人生シミュレーター #テラ</strong>
+                (<a href="https://terra-lifesim.shoalbeat.com" target="_blank" rel="noopener noreferrer">terra-lifesim.shoalbeat.com</a>)
+              </p>
+            </div>
+
+            <div class="credit-card">
+              <h3 data-i18n="ui.credits.sources_title">3. แหล่งอ้างอิงเนื้อเรื่อง ข้อมูลโลก และสื่อประกอบ</h3>
+              <p data-i18n-html="ui.credits.sources_body">
+                ขอขอบคุณแหล่งอ้างอิง Lore ประวัติศาสตร์ เนื้อเรื่อง ไอคอน และดนตรีประกอบจาก
+                <strong>Terra: A Journey</strong>,
+                <strong>Timo's Arknights Story Reader</strong>
+                (<a href="https://arknights.timo.beer" target="_blank" rel="noopener noreferrer">arknights.timo.beer</a>),
+                <strong>Arknights Wiki</strong>
+                (<a href="https://arknights.wiki.gg" target="_blank" rel="noopener noreferrer">arknights.wiki.gg</a>) / <strong>PRTS Wiki</strong>
+                และบทเพลงจาก <strong>Monster Siren Records (MSR)</strong>
+              </p>
+            </div>
+
+            <div class="credit-card">
+              <h3 data-i18n="ui.credits.dev_title">4. ผู้พัฒนาและเรียบเรียงเวอร์ชันภาษาไทย</h3>
+              <p data-i18n-html="ui.credits.dev_body">
+                ออกแบบ พัฒนา และเรียบเรียงเนื้อหาภาษาไทยโดย <strong>Manii222</strong>
+              </p>
+            </div>
+
+            <div class="credit-card">
+              <h3 data-i18n="ui.credits.support_title">5. สนับสนุนค่ากาแฟผู้พัฒนา</h3>
+              <p data-i18n-html="ui.credits.support_body">
+                ใครอยากช่วยค่ากาแฟผู้พัฒนา สามารถโดเนทได้ที่นี่:
+                <a href="https://sociabuzz.com/manii222/tribe" target="_blank" rel="noopener noreferrer">SociaBuzz (sociabuzz.com/manii222/tribe)</a>
+              </p>
+            </div>
+
+            <div class="credit-card">
+              <h3 data-i18n="ui.credits.feedback_title">6. แจ้งบั๊กและส่งฟีดแบ็ก</h3>
+              <p data-i18n-html="ui.credits.feedback_body">
+                พบปัญหา แจ้งบั๊ก หรืออยากเสนอไอเดียเพิ่มเติม สามารถแจ้งได้ที่ Discord ของโปรเจกต์:
+                <a href="https://discord.gg/PeuQjUZqBs" target="_blank" rel="noopener noreferrer">Discord (discord.gg/PeuQjUZqBs)</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" hidden role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="bundle_core.min.js?v=1.0.0"></script>
+  <script src="bundle_scenarios.min.js?v=1.0.0"></script>
+
+</body>
+</html>

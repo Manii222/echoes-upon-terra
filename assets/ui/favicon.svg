@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .r { fill: #ffffff; }
+    @media (prefers-color-scheme: light) {
+      .r { fill: #111827; }
+    }
+  </style>
+  <path class="r" d="M15,7 H23 V14 H28 V7 H36 V14 H41 V7 H49 V20 L43,25 H21 L15,20 Z"/>
+  <rect class="r" x="21" y="27.5" width="22" height="3"/>
+  <polygon class="r" points="23,33 41,33 45,48 19,48"/>
+  <polygon class="r" points="14,51 50,51 52,57 12,57"/>
+</svg>
