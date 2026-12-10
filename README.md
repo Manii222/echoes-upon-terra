@@ -1,4 +1,4 @@
-# Echoes upon Terra (v1.0.1)
+# Echoes upon Terra (v1.0.1a)
 
 **Play Now (Free in Browser):** https://manii222.github.io/echoes-upon-terra/  
 **itch.io:** https://manii222.itch.io/echoes-upon-terra  
@@ -9,6 +9,11 @@
 > - Your save is stored locally in your browser — you can **Export / Import Save** anytime via `Menu → Settings`.
 
 ## Changelog
+- **v1.0.1a** — Hotfix:
+  - **Stability & Modal Fixes:** Fixed chained story-scene pause deadlock, blocked Spacebar/background input during Tactical Feed & Resolution modals, added Escape/backdrop close for skippable ambient modals, and hardened DOM MutationObservers.
+  - **Engine & State Fixes:** Fixed `P.st.res` undefined state pollution and cleared stale NPC bond pending events when conditions change.
+  - **EN Localization & Anti-Spoiler Polish:** Fixed dynamic template-string Thai leaks in EN mode across core UI, gameplay, and scenario scripts; cleaned remaining internal stat keys, legacy wealth tags, and raw stat-check numbers from player-facing text.
+  - **Save Backup & Packaging:** Included onboarding state in full backup export, fixed `og:image`/`twitter:image` paths, removed stray `preview.html`, and enabled UTF-8 ZIP headers for non-ASCII asset filenames. *(100% compatible with `v1.0.0` / `v1.0.1` saves.)*
 - **v1.0.1** — Minor bug fixes (fixed browser freeze / MutationObserver loop on end screen & EN localization sweep; 100% save compatible with `v1.0.0`)
 - **v1.0.0** — Released (Public Launch)
 
