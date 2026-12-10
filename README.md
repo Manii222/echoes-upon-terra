@@ -1,4 +1,4 @@
-# Echoes upon Terra (v1.0.1a)
+# Echoes upon Terra (v1.0.1c)
 
 **Play Now (Free in Browser):** https://manii222.github.io/echoes-upon-terra/  
 **itch.io:** https://manii222.itch.io/echoes-upon-terra  
@@ -9,6 +9,10 @@
 > - Your save is stored locally in your browser — you can **Export / Import Save** anytime via `Menu → Settings`.
 
 ## Changelog
+- **v1.0.1c** — Hotfix:
+  - **Currency Bug Fix & Economy Balance:** Fixed currency bug and rebalanced LMD economy & Oripathy treatment expenses for smoother progression *(100% compatible with `v1.0.0` / `v1.0.1` saves)*.
+  - **Tactical Feed Fix:** Fixed Tactical Feed freezing / choice buttons disappearing in Phase 2+ (`.tf-shell` flex layout with always-scrollable `.tf-log`).
+  - **Complete EN Localization Sweep:** Eliminated all remaining Thai text leaks in EN mode across modals, property/business descriptions, and story scenes (Vigilo, See You Soon, Ep. 0–1 Chernobog, Darknights Memoir, Grand Overture, Elegies, Terra: A Journey, Rhodes/Appendix — 0 leaks across 120 runtime files).
 - **v1.0.1a** — Hotfix:
   - **Stability & Modal Fixes:** Fixed chained story-scene pause deadlock, blocked Spacebar/background input during Tactical Feed & Resolution modals, added Escape/backdrop close for skippable ambient modals, and hardened DOM MutationObservers.
   - **Engine & State Fixes:** Fixed `P.st.res` undefined state pollution and cleared stale NPC bond pending events when conditions change.

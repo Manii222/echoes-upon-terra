@@ -49,8 +49,8 @@ html[data-ak-theme="omen"] #ak-tactical-feed { --tf-accent: #f43f5e; --tf-border
   width: min(56em, 100%);
   max-width: 100%;
   max-height: min(88vh, 840px);
-  display: grid;
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   background: var(--tf-bg);
   border: 1px solid var(--tf-border);
   border-top: 3px solid var(--tf-gold);
@@ -58,6 +58,12 @@ html[data-ak-theme="omen"] #ak-tactical-feed { --tf-accent: #f43f5e; --tf-border
   box-shadow: 0 24px 64px rgba(0, 0, 0, .78);
   overflow: hidden;
   color: var(--tf-ink);
+}
+.tf-head,
+.tf-telemetry,
+.tf-gauge-bar,
+.tf-dock {
+  flex: 0 0 auto;
 }
 .tf-shell::before {
   content: "";
@@ -266,6 +272,8 @@ html[data-ak-theme="omen"] #ak-tactical-feed { --tf-accent: #f43f5e; --tf-border
 .tf-log {
   position: relative;
   z-index: 2;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
