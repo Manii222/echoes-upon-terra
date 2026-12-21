@@ -136,6 +136,25 @@ button:disabled {
   overflow: hidden;
 }
 
+@keyframes prtsScrFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.scr:not([hidden]) {
+  animation: prtsScrFadeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.nofx .scr:not([hidden]) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scr:not([hidden]) {
+    animation: none;
+  }
+}
+
 #scr-load {
   background: #000000;
   display: grid;
@@ -1245,6 +1264,45 @@ button:disabled {
 .opt-hint {
   font-size: 12px;
   color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.opts button.opt-locked,
+.opts button:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+  border-color: rgba(255, 255, 255, 0.12);
+  border-left-color: rgba(255, 255, 255, 0.22);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 6px,
+      transparent 6px,
+      transparent 12px
+    ),
+    #0d0e11;
+}
+
+.opts button.opt-locked:hover,
+.opts button:disabled:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  border-left-color: rgba(255, 255, 255, 0.22);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 6px,
+      transparent 6px,
+      transparent 12px
+    ),
+    #0d0e11;
+}
+
+.opt-lock-reason {
+  font-size: 11px;
+  color: #c9a25e;
+  letter-spacing: 0.03em;
 }
 
 #scr-end {
