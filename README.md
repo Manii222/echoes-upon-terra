@@ -1,4 +1,4 @@
-# Echoes upon Terra (v1.2.0)
+# Echoes upon Terra (v1.3.0)
 
 **Play Now (Free in Browser):** https://manii222.github.io/echoes-upon-terra/  
 **itch.io:** https://manii222.itch.io/echoes-upon-terra  
@@ -18,12 +18,16 @@
 
 ---
 
-## v1.2.0 — PRTS Field Manual & 6-Language Player's Guide Update
-- **New In-Game PRTS Field Manual (`Quick Guide`):** Interactive 3-tab guide directly inside the game (**Basics**, **Deep Systems**, and a **Live Searchable Compendium**) with automatic 6-language support (`EN`, `TH`, `JP`, `ZH-Hans`, `ZH-Hant`, `KR`).
-- **Complete 6-Language Spoiler-Free Guides (`docs/guide_*/`):** Full 3-tier Markdown manuals (Basics, Deep Systems & Starter Builds, and Data Compendium) localized with official Arknights terminology across all 6 languages.
-- **Spoiler-Free Protection:** Hidden Mastery Titles (30), Legendary Weapons (24), Apex 3-Branch Arts Combos (4), Deep-Sea/Abyssal combat lineage, and IS#2 deep endings remain marked `[CONFIDENTIAL]` to preserve discovery.
+## v1.3.0 — Tactical Radar, Crimson Solitaire & PRTS Hall of Fame
+- **Combat V2: 3D Tactical Radar:** Full-viewport (`100vw × 100vh`) isometric tactical radar battlefield with real-time unit positioning, spatial AI, and direct **PRTS Command Orders**.
+- **Integrated Strategies #2 — Crimson Solitaire:** Playable roguelike expedition with relics, encounters, and branching floors (future IS expeditions scheduled for upcoming updates).
+- **End-of-Run Scoring & PRTS Hall of Fame (Local):** Runs now conclude with a 6-category PRTS evaluation score and record your Top 30 runs in the local Hall of Fame across all 6 supported languages. *(Online / Global Leaderboard is planned for a future update.)*
+- **Mid-Run Save Support:** Save and resume ongoing runs safely with full backward compatibility for `v1.2.0` save files.
+- **Combat V2 Balance Overhaul & Clearer LMD Feedback:** Rebalanced all operator classes and archetypes from 355,000+ simulated battles, and updated LMD loss events to explicitly show exact deductions.
+- **Custom PRTS & Terra Race Icon Overhaul + Localization Fixes:** Added 20 custom PRTS tactical SVG icons, bound 437 in-game emojis (95.7% coverage) to custom emblems/icons, and fixed untranslated strings reported in Sami runs.
 
 ## Changelog
+- **v1.3.0 — Major Update:** Tactical Radar battlefield, IS#2 Crimson Solitaire, 6-category PRTS Hall of Fame (Local), mid-run saves, 355k-battle balance overhaul, custom PRTS/Terra icon overhaul, and Sami localization fixes.
 - **v1.2.0 — Major Update:**
   - **6-Language Support:** Added **Japanese (JP)**, **Simplified Chinese (简中)**, **Traditional Chinese (繁中)**, and **Korean (KR)** alongside English and Thai.
   - **PRTS Field Manual & Spoiler-Free Guides:** Added interactive in-game `Quick Guide` + 6-language Markdown manuals in `docs/guide_*/`.
@@ -45,7 +49,8 @@ Thank you to everyone who has stepped onto the continent of Terra in **Echoes up
 - **v1.0.0 — Public Launch ✅**
 - **v1.0.x — Post-Launch Polish & Multilingual Expansion ✅**
 - **v1.1.0 — Visuals Overhaul & Historical Eras ✅**
-- **v1.2.0 — 6-Stat Core, Careers, Combat Rework & 6-Language Field Manual ✅ (Current Version)**
+- **v1.2.0 — 6-Stat Core, Careers, Combat Rework & 6-Language Field Manual ✅**
+- **v1.3.0 — 3D Tactical Radar, IS#2 Crimson Solitaire, PRTS Hall of Fame & Custom Icon Overhaul ✅ (Current Version)**
 
 Spotted a bug, translation slip, or have a suggestion? Drop it anytime on [GitHub Issues](https://github.com/Manii222/echoes-upon-terra/issues)!
 

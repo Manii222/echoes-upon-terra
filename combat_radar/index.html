@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRTS // Aegis Rim × BG3 Turn-Based Tactical Radar Prototype</title>
+  <link rel="stylesheet" href="css/tactical_combat.css?v=5.6.0">
+  <style>
+    /* Unified Host-Driven Mode: Full-screen 100vw x 100vh 3D Tactical Radar + Antigravity Command Deck */
+    body.host-driven .combo-queue-bar,
+    body.host-driven #sel-stage,
+    body.host-driven #btn-replay-intro,
+    body.host-driven #btn-reset-battle,
+    body.host-driven a[href="index.html"],
+    body.host-driven .result-modal,
+    body.host-driven .prts-header .header-left { display: none !important; }
+    body.host-driven .prts-header {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      left: auto;
+      width: auto;
+      height: auto;
+      min-height: 0;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      z-index: 45;
+      pointer-events: none;
+    }
+    body.host-driven .prts-header .header-controls {
+      pointer-events: auto;
+      background: rgba(8, 13, 22, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 6px;
+      padding: 3px 5px;
+      gap: 4px;
+    }
+    body.host-driven .battle-viewport { height: 100vh !important; }
+    body.host-driven .battle-top-hud { top: 12px; left: 14px; }
+    body:not(.host-driven) .host-only-ctrl { display: none !important; }
+    .host-only-ctrl.active-on { border-color: rgba(74, 222, 128, 0.65) !important; color: #86efac !important; background: rgba(20, 83, 45, 0.35) !important; }
+    .host-only-ctrl.speed-fast { border-color: rgba(56, 189, 248, 0.65) !important; color: #7dd3fc !important; }
+    .host-only-ctrl.speed-max { border-color: rgba(250, 204, 21, 0.7) !important; color: #fde047 !important; }
+    .host-only-ctrl.danger { border-color: rgba(244, 63, 94, 0.55) !important; color: #fda4af !important; }
+    body.host-driven .cmd-grid.deck-pane { max-height: 112px; overflow-y: auto; scrollbar-width: thin; }
+    body.host-driven .cmd-grid.deck-pane::-webkit-scrollbar { width: 4px; }
+    body.host-driven .cmd-grid.deck-pane::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 2px; }
+  </style>
+</head>
+<body>
+  
+  <header class="prts-header">
+    <div class="header-left">
+      <span class="prts-tag">PRTS</span>
+      <div class="stage-title-group">
+        <span class="stage-code" id="hdr-stage-code">OP // CH-07-EX — LUNGMEN OUTER RING</span>
+        <span class="stage-sub" id="hdr-stage-sub" style="display:none;"></span>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button id="btn-host-speed" class="prts-btn host-only-ctrl" title="Combat Speed (1x / 2x / 3x)">1×</button>
+      <button id="btn-host-auto" class="prts-btn host-only-ctrl" title="Toggle Auto-Battle">AUTO</button>
+      <button id="btn-host-party" class="prts-btn host-only-ctrl" style="display:none;" title="Toggle Party Control">AUTO ALLY</button>
+      <button id="btn-host-retreat" class="prts-btn host-only-ctrl danger" title="Retreat from Engagement">RETREAT</button>
+
+      <select id="sel-stage" class="prts-select" title="Select Operation Stage">
+        <option value="lungmen">Lungmen</option>
+        <option value="kazdel">Kazdel</option>
+        <option value="kazimierz">Kazimierz</option>
+        <option value="kjerag">Kjerag</option>
+      </select>
+
+      <div class="cam-pill-group">
+        <button id="btn-rot-left" class="prts-btn" title="Rotate Camera Left (Key A or Right-Click Drag)">↺</button>
+        <button id="btn-rot-reset" class="prts-btn" title="Reset Camera Angle">⌖</button>
+        <button id="btn-rot-right" class="prts-btn" title="Rotate Camera Right (Key D or Right-Click Drag)">↻</button>
+      </div>
+
+      <button id="btn-mode-toggle" class="prts-btn mode-toggle" title="Toggle 3D Radar Icons / Full Chibi">
+        <span class="mode-dot"></span>
+        <span id="lbl-mode">Radar</span>
+      </button>
+
+      <button id="btn-replay-intro" class="prts-btn" title="Replay Stage Intro">▶ Intro</button>
+      <button id="btn-reset-battle" class="prts-btn" title="Restart Operation">↺</button>
+      <button id="btn-sfx" class="prts-btn active" title="Toggle SFX"><img class="prts-ico sm" src="assets/icons/prts/sfx_on.webp" alt="SFX"></button>
+      <div class="settings-wrap">
+        <button id="btn-settings" class="prts-btn" title="Input Confirmation Settings">⚙</button>
+        <div class="settings-popover" id="settings-popover">
+          <div class="settings-title">PRTS // INPUT SETTINGS</div>
+          <label class="settings-row">
+            <input type="checkbox" id="chk-confirm-move" checked>
+            <span>Confirm Before Move</span>
+          </label>
+          <label class="settings-row">
+            <input type="checkbox" id="chk-confirm-action" checked>
+            <span>Confirm Before Action</span>
+          </label>
+        </div>
+      </div>
+      <a href="index.html" class="prts-btn" style="text-decoration:none;" title="Back to OC Maker">← Maker</a>
+    </div>
+  </header>
+
+  
+  <main class="battle-viewport" id="battle-viewport">
+    <div class="stage-bg-layer" id="stage-bg"></div>
+    <div class="stage-vignette"></div>
+    <div class="stage-scanlines"></div>
+
+    
+    <canvas id="radar-canvas"></canvas>
+
+    
+    <div class="radar-units-layer" id="radar-units-layer"></div>
+
+    
+    <div class="radar-ghost-unit" id="radar-ghost-unit">
+      <div class="ghost-tag" id="ghost-tag">APPROACH</div>
+      <div class="unit-radar-ring"></div>
+      <div class="pixel-icon-wrap" id="ghost-pixel-wrap"></div>
+    </div>
+
+    
+    <canvas id="vfx-canvas"></canvas>
+
+    
+    <section class="battle-top-hud">
+      <div class="turn-badge" id="turn-badge">
+        <div>
+          <div class="phase-label" id="phase-label">PLAYER PHASE</div>
+          <div class="turn-num" id="turn-num">TURN 01</div>
+        </div>
+        <div style="width:1px; height:26px; background:rgba(148,163,184,0.25);"></div>
+        <div class="battle-log-pill" id="battle-log">PRTS // Click inside the cyan ring to move · Hover any unit for tactical intel</div>
+      </div>
+      <div id="host-reserve-pill" style="display:none;margin-top:6px;padding:4px 10px;background:rgba(10,16,28,0.84);border:1px solid rgba(250,204,21,0.42);border-left:3px solid #facc15;border-radius:4px;font-family:ui-monospace,monospace;font-size:11px;color:#fef08a;letter-spacing:.03em;backdrop-filter:blur(6px);max-width:560px;"></div>
+    </section>
+
+    
+    <div class="holo-comms-popup" id="holo-comms">
+      <div class="holo-comms-img-wrap">
+        <img id="holo-comms-img" src="assets/portraits/official/char_102_texas.webp" alt="Comms">
+      </div>
+      <div class="holo-comms-caption" id="holo-comms-caption">NO.01 // TEXAS — ENGAGING</div>
+    </div>
+
+    
+    <aside class="intel-card" id="intel-card" aria-live="polite">
+      <div class="intel-top-bar">
+        <span id="intel-top-title">PRTS // UNIT INTEL SCAN</span>
+        <span class="intel-lock-pill" id="intel-lock-status"><img class="prts-ico xs" src="assets/icons/prts/target.webp" alt=""> TARGET LOCKED</span>
+      </div>
+
+      <div class="intel-header">
+        <div class="intel-emblem-box" id="intel-emblem"></div>
+        <div class="intel-title-col">
+          <div class="intel-code-row">
+            <span class="intel-code" id="intel-code">PT-B01</span>
+            <span class="intel-tier" id="intel-tier">BOSS</span>
+          </div>
+          <div class="intel-name" id="intel-name">Patriot</div>
+          <div class="intel-faction" id="intel-faction">Infected Vanguard · Wendigo Legend</div>
+        </div>
+      </div>
+
+      
+      <div class="intel-bars">
+        <div class="intel-bar-meta">
+          <span>HP <strong id="intel-hp-val">2100 / 2100</strong></span>
+          <span id="intel-shd-meta" style="color:#f8fafc;">SHD <strong id="intel-shd-val">250</strong></span>
+        </div>
+        <div class="shield-bar-track" id="intel-shd-track"><div class="shield-fill" id="intel-shd-bar" style="width:60%;"></div></div>
+        <div class="bar-track" style="height:6px;">
+          <div class="hp-fill" id="intel-hp-bar" style="width:100%;"></div>
+          <div class="bar-blink-gain" id="intel-hp-gain" style="display:none;"></div>
+        </div>
+        <div id="intel-sta-wrap" style="margin-top:6px; display:none;">
+          <div class="intel-bar-meta" style="margin-bottom:2px;">
+            <span style="color:#facc15;">STA <strong id="intel-sta-val">100 / 100</strong></span>
+            <span id="intel-sta-delta" style="font-size:10px; color:#fb7185;"></span>
+          </div>
+          <div class="sta-bar-track">
+            <div class="sta-fill" id="intel-sta-bar" style="width:100%;"></div>
+            <div class="bar-blink-cost" id="intel-sta-cost" style="display:none;"></div>
+            <div class="bar-blink-gain" id="intel-sta-gain" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="intel-intent-box">
+        <div class="intel-intent-lbl" id="intel-intent-lbl">NEXT TURN INTENT</div>
+        <div class="intel-intent-desc" id="intel-intent-desc">⚔️ Marching Halberd Cleave — 340 PHYS</div>
+      </div>
+
+      
+      <div class="intel-tags" id="intel-tags"></div>
+
+      
+      <div class="intel-stats-strip">
+        <span>ATK <strong id="intel-atk">340</strong><em id="intel-atk-rank" style="display:none;">S</em></span>
+        <span>DEF <strong id="intel-def">460</strong><em id="intel-def-rank" style="display:none;">A</em></span>
+        <span>RES <strong id="intel-res">30</strong><em id="intel-res-rank" style="display:none;">B</em></span>
+        <span id="intel-tp-cell" style="display:none; color:#fbbf24;">TP <strong id="intel-tp" style="color:#fde68a;">3/10</strong></span>
+        <span>RNG <strong id="intel-mov">150</strong></span>
+      </div>
+
+      
+      <details class="intel-composer-box" id="intel-composer-box" style="display:none;">
+        <summary class="intel-composer-summary"><span class="ico-inline"><img class="prts-ico xs" src="assets/icons/prts/customize.webp" alt=""> Customize Pawn / FX</span> <span>▾</span></summary>
+        <div class="intel-composer-body">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-bottom:5px;">
+            <select id="sel-comp-race" class="prts-select" style="width:100%; font-size:10.5px; padding:3px 5px;" title="Select Race (46)"></select>
+            <select id="sel-comp-job" class="prts-select" style="width:100%; font-size:10.5px; padding:3px 5px;" title="Select Class (35)"></select>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+            <select id="sel-comp-shape" class="prts-select" style="width:100%; font-size:10.5px; padding:3px 5px;" title="3D Pawn Silhouette">
+              <option value="female_cone">Female Cone</option>
+              <option value="female_pyr">Female Pyramid</option>
+              <option value="male_cone">Male Cone</option>
+              <option value="male_pyr">Male Pyramid</option>
+              <option value="neutral">Neutral Pillar</option>
+              <option value="tank">Heavy Tank Hex</option>
+            </select>
+            <select id="sel-comp-size" class="prts-select" style="width:100%; font-size:10.5px; padding:3px 5px;" title="Pawn Scale">
+              <option value="auto">Size: Auto</option>
+              <option value="0.72">Tiny 0.72×</option>
+              <option value="1.0">Normal 1.0×</option>
+              <option value="1.15">Tall 1.15×</option>
+              <option value="1.45">Giant 1.45×</option>
+            </select>
+          </div>
+          <div style="margin-top:5px;">
+            <select id="sel-comp-status" class="prts-select" style="width:100%; font-size:10.5px; padding:3px 5px;" title="Preview Elemental Status FX">
+              <option value="none">Status FX: Normal</option>
+              <option value="burn">Burn (Originium Flame)</option>
+              <option value="freeze">Freeze (Ice Crystal)</option>
+              <option value="nervous">Nervous Shock (Lightning)</option>
+              <option value="necrosis">Necrosis (Void Crystal)</option>
+              <option value="corrosion">Corrosion (Acid Hazard)</option>
+            </select>
+          </div>
+          <div id="comp-parts-readout" style="font-family:monospace; font-size:9px; color:#94a3b8; margin-top:4px;"></div>
+        </div>
+      </details>
+    </aside>
+
+    
+    <div class="move-confirm-bar" id="move-confirm-bar">
+      <span class="move-confirm-text" id="move-confirm-text">MOVE 120m</span>
+      <button type="button" class="btn-exec-combo" id="btn-confirm-move">✓ CONFIRM MOVE (ENTER)</button>
+      <button type="button" class="prts-btn" id="btn-cancel-move" style="padding:4px 8px; font-size:10.5px;">✕</button>
+    </div>
+
+    
+    <div class="move-confirm-bar aoe-confirm" id="aoe-confirm-bar">
+      <span class="move-confirm-text" id="aoe-confirm-text">LOCKED AOE · 1 HIT</span>
+      <button type="button" class="btn-exec-combo" id="btn-confirm-aoe">✓ CONFIRM SKILL (ENTER)</button>
+      <button type="button" class="prts-btn" id="btn-cancel-aoe" style="padding:4px 8px; font-size:10.5px;">✕</button>
+    </div>
+
+    
+    <div class="combo-queue-bar empty" id="combo-queue-bar">
+      <span style="font-family:monospace; font-size:10px; color:#7dd3fc; font-weight:800;">COMBO QUEUE:</span>
+      <div class="queue-chips" id="queue-chips"></div>
+      <span id="queue-cost-summary" style="font-family:monospace; font-size:10px; color:#facc15;"></span>
+      <button type="button" class="btn-exec-combo" id="btn-exec-combo">▶ EXECUTE (ENTER)</button>
+      <button type="button" class="prts-btn" id="btn-undo-queue" style="padding:4px 8px; font-size:10.5px;">↶ Undo</button>
+      <button type="button" class="prts-btn" id="btn-clear-queue" style="padding:4px 8px; font-size:10.5px;">✕</button>
+    </div>
+
+    
+    <footer class="command-deck">
+      <div class="deck-left-col">
+        
+        <div class="squad-hotkey-bar" id="squad-hotkey-bar" title="Press 1-4 to switch active Operator"></div>
+
+        
+        <div class="deck-tabs" id="deck-tabs" role="tablist">
+          <button type="button" class="deck-tab active" data-tab="skills"><span class="kbd-cap sm">T</span> SKILLS</button>
+          <button type="button" class="deck-tab tab-orders" data-tab="orders"><span class="kbd-cap sm">Y</span> ORDERS</button>
+          <button type="button" class="deck-tab tab-items" data-tab="items"><span class="kbd-cap sm">U</span> ITEMS</button>
+        </div>
+
+        
+        <div class="quick-basic-bar" id="quick-basic-bar">
+          <button type="button" class="qb-btn atk" data-basic="normal" title="Basic Attack (1 AP · 6 STA · Key Z)">
+            <span class="kbd-cap">Z</span><img class="prts-ico xs" src="assets/icons/prts/strike.webp" alt=""><span>Basic</span><span class="qb-cost">1AP</span>
+          </button>
+          <button type="button" class="qb-btn atk" data-basic="special" title="Heavy Special Strike (2 AP · 12 STA · Key X)">
+            <span class="kbd-cap">X</span><img class="prts-ico xs" src="assets/icons/prts/leap.webp" alt=""><span>Special</span><span class="qb-cost">2AP</span>
+          </button>
+          <button type="button" class="qb-btn atk" data-basic="weapon_special" id="btn-weapon-special" title="Signature Weapon Art (2 AP · Key C)">
+            <span class="kbd-cap">C</span><img class="prts-ico xs" src="assets/icons/prts/rail.webp" alt=""><span id="lbl-weapon-special">Weapon Art</span><span class="qb-cost">2AP</span>
+          </button>
+          <button type="button" class="qb-btn def" data-basic="guard" title="Guard Stance / Tank Block Wall (1 AP · Key V)">
+            <span class="kbd-cap">V</span><img class="prts-ico xs" src="assets/icons/prts/guard.webp" alt=""><span>Guard</span><span class="qb-cost">1AP</span>
+          </button>
+          <button type="button" class="qb-btn mov" id="btn-move-mode" title="Move-Only Mode — Ignore unit hover/HUD & click ground to move (Key M)">
+            <span class="kbd-cap">M</span><span>Move</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="selected-unit-pill" style="display:none;">
+        <img id="sel-unit-img" src="assets/portraits/official/char_102_texas.webp" alt="Selected">
+        <div>
+          <div style="font-size:12.5px; font-weight:800; color:#fff;" id="sel-unit-name">Texas (Vanguard)</div>
+          <div style="font-family:monospace; font-size:10px; color:#7dd3fc;" id="sel-unit-meta">MOV: 220m / 220m · RNG: 170m · READY</div>
+          <div class="move-gauge-bar"><div class="move-gauge-fill" id="sel-move-fill" style="width:100%;"></div></div>
+        </div>
+      </div>
+
+      <div class="deck-right-col">
+        
+        <div class="cmd-grid deck-pane active" id="deck-skills">
+          <button class="cmd-btn atk" data-cmd="strike" data-ap="1" title="Strike target (6 STA · Auto-approaches if within move range)">
+            <span class="cmd-ap-badge">1 AP</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/strike.webp" alt="">Strike</span>
+            <span class="cmd-sub">Single Hit</span>
+          </button>
+          <button class="cmd-btn atk" data-cmd="leap" data-ap="2" title="Arcing Leap over frontline tanks (12 STA · Bypasses Tank ZoC)">
+            <span class="cmd-ap-badge">2 AP</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/leap.webp" alt="">Leap</span>
+            <span class="cmd-sub">Jump Tank</span>
+          </button>
+          <button class="cmd-btn atk" data-cmd="rect_aoe" data-ap="2" title="Linear Rail Beam (15 STA · Blocked by frontline unless on High Ground)">
+            <span class="cmd-ap-badge">2 AP</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/rail.webp" alt="">Rail</span>
+            <span class="cmd-sub">Body-Block</span>
+          </button>
+          <button class="cmd-btn atk" data-cmd="circle_aoe" data-ap="2" title="Overhead Orbital Arts (16 STA · Ignores frontline cover, 3D Circle AOE)">
+            <span class="cmd-ap-badge">2 AP</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/orbital.webp" alt="">Orbital</span>
+            <span class="cmd-sub">Arts AOE</span>
+          </button>
+          <button class="cmd-btn def" data-cmd="guard" data-ap="1" title="Guard Stance: Recover STA + Shield (Tank projects wider Block Wall)">
+            <span class="cmd-ap-badge">1 AP</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/guard.webp" alt="">Guard</span>
+            <span class="cmd-sub">Shield / Wall</span>
+          </button>
+          <button class="cmd-btn heal" data-cmd="heal" data-ap="0" data-ba="1" title="Bonus Action: Self-Heal HP (1 BA · 8 STA — Costs 0 AP)">
+            <span class="cmd-ap-badge ba">1 BA</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/heal.webp" alt="">Heal</span>
+            <span class="cmd-sub">Bonus · +HP</span>
+          </button>
+        </div>
+
+        
+        <div class="cmd-grid deck-pane" id="deck-orders">
+          <button class="cmd-btn" data-order="stride" title="Quick Order (0 AP · 2 TP): Boost movement radius +120m">
+            <span class="cmd-ap-badge tp">2 TP</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/stride.webp" alt="">Stride</span>
+            <span class="cmd-sub">0 AP · +120m</span>
+          </button>
+          <button class="cmd-btn apex" data-order="overwatch" title="Main Order (1 AP · 2 TP): Intercept enemies entering range">
+            <span class="cmd-ap-badge tp">2 TP</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/overwatch.webp" alt="">Overwatch</span>
+            <span class="cmd-sub">1 AP · Intercept</span>
+          </button>
+          <button class="cmd-btn" data-order="obelisk" title="Bonus Order (1 BA · 2 TP): Summon 3D Stone Obelisk for path block & cover">
+            <span class="cmd-ap-badge ba">1 BA · 2TP</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/obelisk.webp" alt="">Obelisk</span>
+            <span class="cmd-sub">Bonus · 3D Cover</span>
+          </button>
+          <button class="cmd-btn apex" data-order="allout" id="btn-order-allout" title="Squad Finisher (1 AP · 2 TP each): Coordinated full-squad strike">
+            <span class="cmd-ap-badge tp">2TP×4</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/allout.webp" alt="">All-Out</span>
+            <span class="cmd-sub">Squad Strike</span>
+          </button>
+        </div>
+
+        
+        <div class="cmd-grid deck-pane" id="deck-items">
+          <button class="cmd-btn guard" data-item="med_injector" title="Bonus Action: Restore +520 HP immediately (1 BA — Costs 0 AP)">
+            <span class="cmd-ap-badge ba" id="stk-med_injector">1 BA · ×2</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/med_injector.webp" alt="">Med Kit</span>
+            <span class="cmd-sub">Bonus · +520 HP</span>
+          </button>
+          <button class="cmd-btn" data-item="ration" title="Free Action: Restore +45 STA immediately (0 AP / 0 BA)">
+            <span class="cmd-ap-badge stock" id="stk-ration">FREE · ×2</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/items_tab.webp" alt="">Ration</span>
+            <span class="cmd-sub">Free · +45 STA</span>
+          </button>
+          <button class="cmd-btn guard" data-item="aegis_cap" title="Bonus Action: Grant +300 Barrier Shield (1 BA — Costs 0 AP)">
+            <span class="cmd-ap-badge ba" id="stk-aegis_cap">1 BA · ×1</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/guard.webp" alt="">Aegis Cap</span>
+            <span class="cmd-sub">Bonus · +300 SHD</span>
+          </button>
+          <button class="cmd-btn apex" data-item="flashbang" title="Main Action: Throw 3D AOE Flashbang inflicting Nervous Shock (1 AP)">
+            <span class="cmd-ap-badge stock" id="stk-flashbang">1 AP · ×1</span>
+            <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/flash_grenade.webp" alt="">Flashbang</span>
+            <span class="cmd-sub">1 AP · AOE Shock</span>
+          </button>
+        </div>
+
+        <button class="cmd-btn end-turn" id="btn-end-turn">
+          <span class="cmd-title" style="padding-right:0;"><img class="cmd-ico" src="assets/icons/prts/end_turn.webp" alt="">End Turn</span>
+          <span class="cmd-sub">Next Phase</span>
+        </button>
+      </div>
+    </footer>
+
+    
+    <div class="intro-overlay" id="intro-overlay">
+      <div class="intro-stripes"></div>
+      <div class="intro-center-frame">
+        <div class="intro-reticle-box"></div>
+        <div class="intro-horiz-beam"></div>
+        <div class="intro-kicker">PRTS // TACTICAL RADAR ONLINE</div>
+        <div class="intro-main-title" id="intro-title">DECK DEFENSE</div>
+        <div class="intro-meta" id="intro-meta">CH-07-EX // LUNGMEN OUTER RING // THREAT: HIGH</div>
+      </div>
+    </div>
+
+    
+    <div class="result-modal" id="result-modal">
+      <div class="result-box" id="result-box">
+        <div class="result-title" id="result-title">MISSION ACCOMPLISHED</div>
+        <div class="result-sub" id="result-sub">All hostile signals neutralized.</div>
+        <button class="prts-btn active" id="btn-modal-restart" style="padding:10px 22px; font-size:13px;">↺ Redeploy Operation</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/prts_sfx.js?v=2.3.0"></script>
+  <script src="js/terra_adapter.js?v=1.2.0"></script>
+  <script src="js/pixel_sprite_composer.js?v=1.0.0"></script>
+  <script src="js/rig_engine.js?v=9.2.1"></script>
+  <script src="js/sys_combat_v2_core.js?v=1.2.0"></script>
+  <script src="js/sys_combat_v2_skills.js?v=1.2.0"></script>
+  <script src="js/sys_combat_v2_spatial_ai.js?v=1.1.0"></script>
+  <script src="js/tactical_combat.js?v=5.7.1"></script>
+</body>
+</html>

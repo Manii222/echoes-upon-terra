@@ -16,17 +16,18 @@
   <link rel="icon" href="assets/ui/favicon.svg?v=3" type="image/svg+xml">
   <link rel="icon" href="assets/ui/favicon-32.png?v=3" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/ui/favicon-180.png?v=3" sizes="180x180">
-  <link rel="stylesheet" href="core_v2/v2_core.css?v=1.2.0">
-  <link rel="stylesheet" href="upgrade.css?v=1.2.0">
-  <link rel="stylesheet" href="timo_theme.css?v=1.2.0">
-  <link rel="stylesheet" href="sys_home_setup.css?v=1.2.0">
-  <link rel="stylesheet" href="sys_life_ui.css?v=1.2.0">
-  <link rel="stylesheet" href="sys_tactical_feed.css?v=1.2.0">
-  <link rel="stylesheet" href="sys_yearly_planner.css?v=1.2.0">
-  <link rel="stylesheet" href="sys_prts_hub.css?v=1.2.0">
-  <link rel="stylesheet" href="sys_is_ui.css?v=1.2.0">
-  <link rel="stylesheet" href="sys_timeline.css?v=1.2.0">
-  <link rel="stylesheet" href="sys_travel.css?v=1.2.0">
+  <link rel="stylesheet" href="core_v2/ak_tokens.css?v=1.3.0">
+  <link rel="stylesheet" href="core_v2/v2_core.css?v=1.3.0">
+  <link rel="stylesheet" href="upgrade.css?v=1.3.0">
+  <link rel="stylesheet" href="timo_theme.css?v=1.3.0">
+  <link rel="stylesheet" href="sys_home_setup.css?v=1.3.0">
+  <link rel="stylesheet" href="sys_life_ui.css?v=1.3.0">
+  <link rel="stylesheet" href="sys_tactical_feed.css?v=1.3.0">
+  <link rel="stylesheet" href="sys_yearly_planner.css?v=1.3.0">
+  <link rel="stylesheet" href="sys_prts_hub.css?v=1.3.0">
+  <link rel="stylesheet" href="sys_is_ui.css?v=1.3.0">
+  <link rel="stylesheet" href="sys_timeline.css?v=1.3.0">
+  <link rel="stylesheet" href="sys_travel.css?v=1.3.0">
 </head>
 <body>
   <div id="app">
@@ -35,7 +36,7 @@
       <div class="ak-load-top">
         <div class="ak-load-meta">
           <span class="ak-load-pill">PRTS // ECHOES UPON TERRA</span>
-          <span class="ak-load-ver">Ver:1.2.0</span>
+          <span class="ak-load-ver">Ver:1.3.0</span>
         </div>
         <span class="ak-load-skip-hint" data-i18n="ui.load.skip">แตะเพื่อข้าม</span>
       </div>
@@ -81,7 +82,7 @@
           </p>
           <div class="prts-brief-box">
             <div class="prts-brief-label">PRTS TERMINAL BRIEFING</div>
-            <p id="cl-line" data-i18n="ui.home.briefing">ระบบ PRTS พร้อมเชื่อมต่อ — เลือก "เริ่มจำลองชีวิตใหม่" เพื่อเข้าสู่แผนที่ยุทธวิธีเทอร์ร่า</p>
+            <p id="cl-line" data-i18n="ui.home.briefing">PRTS พร้อมเชื่อมต่อ — กดเริ่มเพื่อเลือกถิ่นกำเนิดบนเทอร์ร่า</p>
           </div>
         </div>
 
@@ -89,29 +90,19 @@
           <button type="button" id="tile-sim">
             <span class="tile-sim-tag">SIMULATION // START</span>
             <span class="tile-sim-main" data-i18n="ui.home.start">เริ่มจำลองชีวิตใหม่</span>
-            <span class="tile-sim-sub" data-i18n="ui.home.start_sub">เปิดแผนที่ Tactical Hex เลือกถิ่นกำเนิดบนเทอร์ร่า</span>
+            <span class="tile-sim-sub" data-i18n="ui.home.start_sub">เลือกภูมิภาคเกิดบนแผนที่เทอร์ร่า</span>
           </button>
 
           <button type="button" id="btn-continue" class="home-side-btn" hidden>
             <span data-i18n="ui.home.continue">ดำเนินชีวิตต่อ</span>
             <small>RESUME</small>
           </button>
-
-          <button type="button" class="home-side-btn" data-open-menu="settings">
-            <span data-i18n="ui.home.config">ตั้งค่าระบบ PRTS</span>
-            <small>CONFIG</small>
-          </button>
-
-          <button type="button" class="home-side-btn" data-open-menu="about">
-            <span data-i18n="ui.home.about_btn">เกี่ยวกับผลงาน &amp; เครดิต</span>
-            <small>ABOUT</small>
-          </button>
         </div>
       </main>
 
       <footer class="home-footer">
         <span data-i18n="ui.home.footer">Echoes upon Terra · โปรเจกต์แฟนเมด Arknights ไม่แสวงหากำไร</span>
-        <span class="mono">PRTS-OS // v1.2.0</span>
+        <span class="mono">PRTS-OS // v1.3.0</span>
       </footer>
     </section>
 
@@ -127,9 +118,9 @@
           </div>
         </div>
         <div class="map-head-right">
-          <span id="map-birth-badge" class="map-birth-badge" data-i18n="ui.map.birth_random">🎲 สุ่มสถานที่เกิด</span>
-          <button type="button" id="btn-map-reset" class="btn-ghost" data-i18n="ui.map.reset">🌐 มุมมองรวม</button>
-          <button type="button" id="btn-reroll" class="btn-ghost" data-i18n="ui.map.reroll">🎲 สุ่มเกิด</button>
+          <span id="map-birth-badge" class="map-birth-badge" data-i18n="ui.map.birth_random">สุ่มสถานที่เกิด</span>
+          <button type="button" id="btn-map-reset" class="btn-ghost" data-i18n="ui.map.reset">มุมมองรวม</button>
+          <button type="button" id="btn-reroll" class="btn-ghost" data-i18n="ui.map.reroll">สุ่มเกิด</button>
         </div>
       </header>
 
@@ -173,8 +164,8 @@
             <button type="button" data-spd="30">30x</button>
           </div>
           <button type="button" id="btn-pause" class="ctrl-btn" data-i18n="ui.life.pause">หยุด</button>
-          <button type="button" id="btn-skip" class="ctrl-btn" data-i18n="ui.life.skip_year">ข้าม 1 ปี</button>
           <button type="button" id="btn-auto" class="ctrl-btn" data-i18n="ui.life.auto">อัตโนมัติ</button>
+          <button type="button" id="btn-save-run" class="ctrl-btn" title="Save Run" aria-label="Save Run" style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="assets/icons/save_tape.webp" alt="Save" style="width:18px;height:18px;object-fit:contain;display:block;"></button>
         </div>
       </header>
 
@@ -208,6 +199,7 @@
         <div id="final"></div>
         <div class="end-actions">
           <button type="button" id="btn-again" class="btn-primary" data-i18n="ui.end.again">เริ่มต้นชีวิตใหม่</button>
+          <button type="button" id="btn-quick-restart" class="btn-ghost" data-i18n="ui.end.quick_restart">เริ่มใหม่ด้วยบิลด์เดิม</button>
           <button type="button" id="btn-shared" class="btn-ghost" data-i18n="ui.end.copy_log">คัดลอกบันทึกชีวิต</button>
           <button type="button" class="btn-ghost" data-go="scr-home" data-i18n="ui.end.home">กลับหน้าแรก</button>
         </div>
@@ -246,27 +238,67 @@
               </div>
             </div>
             <div class="setting-row">
-              <label for="opt-mode" data-i18n="ui.settings.mode">โหมดการจำลอง</label>
+              <label for="opt-mode" data-i18n="ui.settings.mode">โหมดเกม</label>
               <select id="opt-mode">
-                <option value="normal" data-i18n="ui.settings.mode_normal">ปกติ (Standard)</option>
-                <option value="hard" data-i18n="ui.settings.mode_hard">เข้มข้น (Hard)</option>
-                <option value="story" data-i18n="ui.settings.mode_story">เน้นเนื้อเรื่อง (Narrative)</option>
+                <option value="normal" data-i18n="ui.settings.mode_normal">ปกติ</option>
+                <option value="hard" data-i18n="ui.settings.mode_hard">เข้มข้น</option>
+                <option value="story" data-i18n="ui.settings.mode_story">เนื้อเรื่อง</option>
               </select>
             </div>
             <div class="setting-row">
-              <label for="opt-auto" data-i18n="ui.settings.auto_choice">ตัดสินใจอัตโนมัติ (Auto-Choice)</label>
-              <input type="checkbox" id="opt-auto">
+              <label for="opt-auto" data-i18n="ui.settings.auto_choice">โหมดอัตโนมัติ</label>
+              <select id="opt-auto">
+                <option value="off">Off (Manual)</option>
+                <option value="all">Auto All (Everything)</option>
+                <option value="combat">Skip Combat Only</option>
+                <option value="yearly">Skip Yearly Choices Only</option>
+                <option value="both">Skip Combat &amp; Yearly</option>
+              </select>
             </div>
             <div class="setting-row">
-              <label for="opt-fx" data-i18n="ui.settings.fx">เอฟเฟกต์แอนิเมชันแผนที่และหน้าจอ</label>
+              <label for="opt-glass" data-i18n="ui.settings.glass">พื้นหลัง UI</label>
+              <select id="opt-glass">
+                <option value="clear" data-i18n="ui.settings.glass_clear">โปร่งใส</option>
+                <option value="balanced" selected data-i18n="ui.settings.glass_balanced">สมดุล</option>
+                <option value="solid" data-i18n="ui.settings.glass_solid">ทึบ (อ่านชัด)</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="opt-font" data-i18n="ui.settings.font_scale">ขนาดตัวอักษร</label>
+              <select id="opt-font">
+                <option value="sm" data-i18n="ui.settings.font_sm">เล็ก</option>
+                <option value="md" selected data-i18n="ui.settings.font_md">ปกติ</option>
+                <option value="lg" data-i18n="ui.settings.font_lg">ใหญ่</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="opt-event-hint" data-i18n="ui.settings.event_hint">คำใบ้ตัวเลือก</label>
+              <input type="checkbox" id="opt-event-hint" checked>
+            </div>
+            <div class="setting-row">
+              <label for="opt-auto-pause" data-i18n="ui.settings.auto_pause">หยุดอัตโนมัติเมื่อวิกฤต</label>
+              <input type="checkbox" id="opt-auto-pause" checked>
+            </div>
+            <div class="setting-row">
+              <label for="opt-advisor-goal" data-i18n="ui.settings.advisor_goal">เป้าหมาย PRTS</label>
+              <select id="opt-advisor-goal">
+                <option value="off" data-i18n="ui.settings.advisor_off">ปิด</option>
+                <option value="wealth" data-i18n="ui.settings.advisor_wealth">มั่งคั่ง (LMD)</option>
+                <option value="combat" data-i18n="ui.settings.advisor_combat">ต่อสู้ / รอดชีวิต</option>
+                <option value="scholar" data-i18n="ui.settings.advisor_scholar">วิชาการ / Arts</option>
+                <option value="career" data-i18n="ui.settings.advisor_career">อาชีพ / ชื่อเสียง</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="opt-fx" data-i18n="ui.settings.fx">แอนิเมชันหน้าจอ</label>
               <input type="checkbox" id="opt-fx" checked>
             </div>
             <div class="setting-row">
-              <label for="opt-parallax" data-i18n="ui.settings.parallax">เอฟเฟกต์ฉากหลัง 2.5D Depth Parallax</label>
+              <label for="opt-parallax" data-i18n="ui.settings.parallax">ฉากหลัง 2.5D</label>
               <input type="checkbox" id="opt-parallax" checked>
             </div>
             <div class="setting-row">
-              <label for="opt-analytics" data-i18n="ui.settings.analytics">ส่งสถิติการเล่นแบบไม่ระบุตัวตน (เมื่อเล่นออนไลน์)</label>
+              <label for="opt-analytics" data-i18n="ui.settings.analytics">ส่งสถิติไม่ระบุตัวตน (ออนไลน์)</label>
               <input type="checkbox" id="opt-analytics" checked>
             </div>
             <div class="setting-row" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);justify-content:flex-end;">
@@ -336,8 +368,8 @@
     <div id="toast" hidden role="status" aria-live="polite"></div>
   </div>
 
-  <script src="bundle_core.min.js?v=1.2.0"></script>
-  <script src="bundle_scenarios.min.js?v=1.2.0"></script>
+  <script src="bundle_core.min.js?v=1.3.0"></script>
+  <script src="bundle_scenarios.min.js?v=1.3.0"></script>
 
 </body>
 </html>

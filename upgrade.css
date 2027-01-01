@@ -840,3 +840,31 @@
   border: 1px solid rgba(255, 209, 102, .60);
   color: #fff3c4;
 }
+
+@media (max-width: 768px) {
+  .up-box,
+  #up-act-modal .up-box,
+  #up-amb-modal .up-box,
+  #up-ngp-modal .up-box {
+    width: min(96vw, 100%) !important;
+    max-height: 90vh !important;
+    padding: 12px !important;
+  }
+  .up-grid,
+  .up-act-grid,
+  .up-cols-2,
+  .up-cols-3 {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  .up-head,
+  .up-foot {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .up-btn,
+  .up-tab {
+    min-height: 36px;
+    font-size: 13px !important;
+  }
+}

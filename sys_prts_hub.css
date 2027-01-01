@@ -679,6 +679,28 @@
   font-weight: 700;
   color: #ffffff;
 }
+.prts-t2-card-top .ak-arts-svg,
+.prts-t2-card-top .ak-wp-svg,
+.prts-t2-card-top .ak-race-svg,
+.prts-t2-card-top .ak-ico {
+  width: 1.55em;
+  height: 1.55em;
+  vertical-align: -0.34em;
+  margin-right: 0.42em;
+}
+.prts-t2-card-top .ak-race-frame {
+  width: 1.75em;
+  height: 1.75em;
+  vertical-align: -0.38em;
+  margin-right: 0.42em;
+}
+.prts-t2-card-top .ak-race-frame .ak-ico,
+.prts-t2-card-top .ak-race-frame .ak-race-svg {
+  width: 1.45em;
+  height: 1.45em;
+  vertical-align: 0;
+  margin-right: 0;
+}
 .prts-t2-req {
   font-size: 12px;
   color: var(--prts-dim);
@@ -728,6 +750,16 @@
 }
 .prts-cat-preview-ico {
   font-size: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prts-cat-preview-ico .ak-ico,
+.prts-cat-preview-ico svg,
+.prts-cat-preview-ico .ak-race-frame,
+.prts-cat-preview-ico .ak-wp-frame {
+  margin-right: 0;
+  vertical-align: middle;
 }
 .prts-cat-status {
   align-self: flex-start;
@@ -894,6 +926,16 @@
 }
 .prts-tile-ico {
   font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prts-tile-ico .ak-ico,
+.prts-tile-ico svg,
+.prts-tile-ico .ak-race-frame,
+.prts-tile-ico .ak-wp-frame {
+  margin-right: 0;
+  vertical-align: middle;
 }
 .prts-tile-thumb {
   width: 100%;
