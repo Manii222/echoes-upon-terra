@@ -20,13 +20,13 @@
 
 ## v1.3.0 — Tactical Radar, Crimson Solitaire & PRTS Hall of Fame
 - **Tactical Radar Combat:** New tactical radar battlefield with direct **PRTS Command Orders**.
-- **Integrated Strategies #2 — Crimson Solitaire:** Playable roguelike expedition with relics, encounters, and branching floors *(more IS expeditions coming in future updates)*.
-- **End-of-Run Scoring & PRTS Hall of Fame (Local):** Runs now conclude with a 6-category PRTS evaluation score and record your Top 30 runs in the local Hall of Fame. *(Online Leaderboard is planned for a future update.)*
-- **Mid-Run Save Support:** Save and resume ongoing runs anytime, with full compatibility for `v1.2.0` saves.
-- **Combat Balance Overhaul:** Rebalanced all operator classes and archetypes, elevating support playstyles (including Bard in 4v4 squad combat) while keeping solo and squad roles distinct.
+- **Integrated Strategies #2 — Crimson Solitaire:** New roguelike expedition with relics, encounters, and branching floors.
+- **PRTS Hall of Fame:** Runs now end with a PRTS evaluation score and record your best runs.
+- **Mid-Run Save:** Save and resume ongoing runs anytime (compatible with `v1.2.0` saves).
+- **Combat Balance:** Rebalanced operator classes and archetypes across solo and squad combat.
 
 ## Changelog
-- **v1.3.0 — Major Update:** Tactical Radar combat, IS#2 Crimson Solitaire, PRTS Hall of Fame (Local), mid-run saves, and combat balance overhaul.
+- **v1.3.0 — Major Update:** Tactical Radar combat, IS#2 Crimson Solitaire, PRTS Hall of Fame, mid-run saves, and combat balance.
 - **v1.2.0 — Major Update:**
   - **6-Language Support:** Added **Japanese (JP)**, **Simplified Chinese (简中)**, **Traditional Chinese (繁中)**, and **Korean (KR)** alongside English and Thai.
   - **PRTS Field Manual & Spoiler-Free Guides:** Added interactive in-game `Quick Guide` + 6-language Markdown manuals in `docs/guide_*/`.
