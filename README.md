@@ -50,6 +50,9 @@ Thank you to everyone who has stepped onto the continent of Terra in **Echoes up
 - **v1.1.0 — Visuals Overhaul & Historical Eras ✅**
 - **v1.2.0 — 6-Stat Core, Careers, Combat Rework & 6-Language Field Manual ✅**
 - **v1.3.0 — Tactical Radar Combat, IS#2 Crimson Solitaire & PRTS Hall of Fame ✅ (Current Version)**
+- **Upcoming — Living World & Echoes System (Planned):**
+  - **Living World & Memory:** Decisions made in one region ripple into others, with past deeds and reputation carrying over across runs.
+  - **Asynchronous Echoes (Cross-Player & NG+ Encounters):** Upon a character's death, their Operator record can be uploaded so your own past characters—or other players' fallen Operators—may cross paths with you as encounters during the same era of Terra.
 
 Spotted a bug, translation slip, or have a suggestion? Drop it anytime on [GitHub Issues](https://github.com/Manii222/echoes-upon-terra/issues)!
 
