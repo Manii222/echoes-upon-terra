@@ -1,51 +1,51 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Echoes upon Terra</title>
-  <meta name="description" content="Echoes upon Terra — เกมจำลองชีวิตบนผืนแผ่นดินเทอร์ร่าในสไตล์ PRTS Tactical Terminal เลือกภูมิภาคเกิด เผชิญภัยพิบัติออริจิเนียม สร้างสายสัมพันธ์ และจารึกบันทึกชีวิตของคุณเอง">
+  <meta name="description" content="Echoes upon Terra — Fanmade Arknights-themed life simulator in PRTS Tactical Terminal style. Choose your birthplace, endure Catastrophes, forge bonds, and chronicle your life on Terra.">
   <meta property="og:title" content="Echoes upon Terra">
-  <meta property="og:description" content="เกมจำลองชีวิตบนผืนแผ่นดินเทอร์ร่าในสไตล์ PRTS Tactical Terminal เลือกภูมิภาคเกิด เผชิญภัยพิบัติออริจิเนียม สร้างสายสัมพันธ์ และจารึกบันทึกชีวิตของคุณเอง">
+  <meta property="og:description" content="Fanmade Arknights-themed life simulator in PRTS Tactical Terminal style. Choose your birthplace, endure Catastrophes, forge bonds, and chronicle your life on Terra.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/region/victoria.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Echoes upon Terra">
-  <meta name="twitter:description" content="เกมจำลองชีวิตบนผืนแผ่นดินเทอร์ร่าในสไตล์ PRTS Tactical Terminal เลือกภูมิภาคเกิด เผชิญภัยพิบัติออริจิเนียม สร้างสายสัมพันธ์ และจารึกบันทึกชีวิตของคุณเอง">
+  <meta name="twitter:description" content="Fanmade Arknights-themed life simulator in PRTS Tactical Terminal style. Choose your birthplace, endure Catastrophes, forge bonds, and chronicle your life on Terra.">
   <meta name="twitter:image" content="assets/region/victoria.webp">
   <link rel="icon" href="assets/ui/favicon.svg?v=3" type="image/svg+xml">
   <link rel="icon" href="assets/ui/favicon-32.png?v=3" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/ui/favicon-180.png?v=3" sizes="180x180">
-  <link rel="stylesheet" href="core_v2/ak_tokens.css?v=1.3.0">
-  <link rel="stylesheet" href="core_v2/v2_core.css?v=1.3.0">
-  <link rel="stylesheet" href="upgrade.css?v=1.3.0">
-  <link rel="stylesheet" href="timo_theme.css?v=1.3.0">
-  <link rel="stylesheet" href="sys_home_setup.css?v=1.3.0">
-  <link rel="stylesheet" href="sys_life_ui.css?v=1.3.0">
-  <link rel="stylesheet" href="sys_tactical_feed.css?v=1.3.0">
-  <link rel="stylesheet" href="sys_yearly_planner.css?v=1.3.0">
-  <link rel="stylesheet" href="sys_prts_hub.css?v=1.3.0">
-  <link rel="stylesheet" href="sys_is_ui.css?v=1.3.0">
-  <link rel="stylesheet" href="sys_timeline.css?v=1.3.0">
-  <link rel="stylesheet" href="sys_travel.css?v=1.3.0">
+  <link rel="stylesheet" href="core_v2/ak_tokens.css?v=1.3.1">
+  <link rel="stylesheet" href="core_v2/v2_core.css?v=1.3.1">
+  <link rel="stylesheet" href="upgrade.css?v=1.3.1">
+  <link rel="stylesheet" href="timo_theme.css?v=1.3.1">
+  <link rel="stylesheet" href="sys_home_setup.css?v=1.3.1">
+  <link rel="stylesheet" href="sys_life_ui.css?v=1.3.1">
+  <link rel="stylesheet" href="sys_tactical_feed.css?v=1.3.1">
+  <link rel="stylesheet" href="sys_yearly_planner.css?v=1.3.1">
+  <link rel="stylesheet" href="sys_prts_hub.css?v=1.3.1">
+  <link rel="stylesheet" href="sys_is_ui.css?v=1.3.1">
+  <link rel="stylesheet" href="sys_timeline.css?v=1.3.1">
+  <link rel="stylesheet" href="sys_travel.css?v=1.3.1">
 </head>
 <body>
   <div id="app">
 
-    <section id="scr-load" class="scr" aria-label="กำลังเชื่อมต่อระบบ PRTS">
+    <section id="scr-load" class="scr" aria-label="Connecting to PRTS">
       <div class="ak-load-top">
         <div class="ak-load-meta">
           <span class="ak-load-pill">PRTS // ECHOES UPON TERRA</span>
-          <span class="ak-load-ver">Ver:1.3.0</span>
+          <span class="ak-load-ver">Ver:1.3.1</span>
         </div>
-        <span class="ak-load-skip-hint" data-i18n="ui.load.skip">แตะเพื่อข้าม</span>
+        <span class="ak-load-skip-hint" data-i18n="ui.load.skip">Tap to skip</span>
       </div>
       <div class="ak-load-stage">
         <img id="load-bg-img" class="ak-load-bg" src="assets/region/victoria.webp" alt="Terra Scenery">
         <div class="ak-load-scrim"></div>
         <div class="ak-load-tip">
           <div id="load-tip-title" class="ak-load-tip-title">Victorian Empire</div>
-          <p id="load-tip-body" class="ak-load-tip-body">ดินแดนอันอุดมสมบูรณ์ใจกลางทวีปเทอร์ร่า ปกครองโดยเหล่าดยุคและราชวงศ์เดรโก–อัสลาน</p>
+          <p id="load-tip-body" class="ak-load-tip-body">A prosperous heartland power of Terra ruled by the Grand Dukes and the Draco–Aslan crown.</p>
         </div>
         <div class="ak-load-progress">
           <i id="boot-bar-fill"></i>
@@ -60,15 +60,15 @@
       </div>
     </section>
 
-    <section id="scr-home" class="scr" hidden aria-label="หน้าแรก">
+    <section id="scr-home" class="scr" hidden aria-label="Home">
       <header class="home-topbar">
         <div class="home-brand">
           <span class="home-brand-dot" aria-hidden="true"></span>
           <span class="home-brand-code">PRTS // ECHOES UPON TERRA</span>
         </div>
         <div class="home-top-actions">
-          <button type="button" data-open-menu="settings" data-i18n="ui.home.settings">ตั้งค่า</button>
-          <button type="button" data-open-menu="about" data-i18n="ui.home.about">เกี่ยวกับ &amp; เครดิต</button>
+          <button type="button" data-open-menu="settings" data-i18n="ui.home.settings">Settings</button>
+          <button type="button" data-open-menu="about" data-i18n="ui.home.about">About &amp; Credits</button>
         </div>
       </header>
 
@@ -77,113 +77,113 @@
           <div class="home-hero-eyebrow">RHODES ISLAND TACTICAL ARCHIVE</div>
           <h1 class="home-hero-title">Echoes upon <span>Terra</span></h1>
           <p class="home-hero-desc" data-i18n="ui.home.desc">
-            เริ่มต้นชีวิตใหม่บนผืนแผ่นดินเทอร์ร่า เลือกภูมิภาคเกิด เผชิญภัยพิบัติออริจิเนียม
-            สร้างสายสัมพันธ์ และขีดเขียนบันทึกชีวิตของคุณเองผ่านเทอร์มินัล PRTS
+            Begin a new life across the lands of Terra. Choose your birthplace, endure Originium Catastrophes,
+            forge lasting bonds, and write your own archive through the PRTS terminal.
           </p>
           <div class="prts-brief-box">
             <div class="prts-brief-label">PRTS TERMINAL BRIEFING</div>
-            <p id="cl-line" data-i18n="ui.home.briefing">PRTS พร้อมเชื่อมต่อ — กดเริ่มเพื่อเลือกถิ่นกำเนิดบนเทอร์ร่า</p>
+            <p id="cl-line" data-i18n="ui.home.briefing">PRTS ready to link — press Start to choose your birthplace on Terra.</p>
           </div>
         </div>
 
         <div class="home-actions-col">
           <button type="button" id="tile-sim">
             <span class="tile-sim-tag">SIMULATION // START</span>
-            <span class="tile-sim-main" data-i18n="ui.home.start">เริ่มจำลองชีวิตใหม่</span>
-            <span class="tile-sim-sub" data-i18n="ui.home.start_sub">เลือกภูมิภาคเกิดบนแผนที่เทอร์ร่า</span>
+            <span class="tile-sim-main" data-i18n="ui.home.start">Start New Life</span>
+            <span class="tile-sim-sub" data-i18n="ui.home.start_sub">Choose your birthplace on the Terra map</span>
           </button>
 
           <button type="button" id="btn-continue" class="home-side-btn" hidden>
-            <span data-i18n="ui.home.continue">ดำเนินชีวิตต่อ</span>
+            <span data-i18n="ui.home.continue">Continue Life</span>
             <small>RESUME</small>
           </button>
         </div>
       </main>
 
       <footer class="home-footer">
-        <span data-i18n="ui.home.footer">Echoes upon Terra · โปรเจกต์แฟนเมด Arknights ไม่แสวงหากำไร</span>
-        <span class="mono">PRTS-OS // v1.3.0</span>
+        <span data-i18n="ui.home.footer">Echoes upon Terra · Non-profit Arknights Fan Project</span>
+        <span class="mono">PRTS-OS // v1.3.1</span>
       </footer>
     </section>
 
-    <section id="scr-map" class="scr" hidden aria-label="แผนที่ยุทธวิธีเทอร์ร่า">
-      <canvas id="map-canvas" aria-label="แผนที่ประเทศเทอร์ร่า"></canvas>
+    <section id="scr-map" class="scr" hidden aria-label="Terra Tactical Map">
+      <canvas id="map-canvas" aria-label="Terra Continent Map"></canvas>
 
       <header id="map-head">
         <div class="map-head-left">
-          <button type="button" id="map-btn-back" class="btn-ghost" data-go="scr-setup" data-i18n="ui.map.back">← ตั้งค่ารอบเล่น</button>
+          <button type="button" id="map-btn-back" class="btn-ghost" data-go="scr-setup" data-i18n="ui.map.back">← Run Setup</button>
           <div class="map-target-info">
             <span id="target-en">SECTOR // VICTORIA</span>
-            <span id="target-ja">วิกตอเรีย</span>
+            <span id="target-ja">Victoria</span>
           </div>
         </div>
         <div class="map-head-right">
-          <span id="map-birth-badge" class="map-birth-badge" data-i18n="ui.map.birth_random">สุ่มสถานที่เกิด</span>
-          <button type="button" id="btn-map-reset" class="btn-ghost" data-i18n="ui.map.reset">มุมมองรวม</button>
-          <button type="button" id="btn-reroll" class="btn-ghost" data-i18n="ui.map.reroll">สุ่มเกิด</button>
+          <span id="map-birth-badge" class="map-birth-badge" data-i18n="ui.map.birth_random">Random Birthplace</span>
+          <button type="button" id="btn-map-reset" class="btn-ghost" data-i18n="ui.map.reset">Overview</button>
+          <button type="button" id="btn-reroll" class="btn-ghost" data-i18n="ui.map.reroll">Randomize</button>
         </div>
       </header>
 
-      <aside id="region-card" aria-label="รายละเอียดภูมิภาคที่เลือก">
+      <aside id="region-card" aria-label="Selected Region Details">
         <div class="rc-banner-wrap">
           <img id="rc-banner" class="rc-banner" src="assets/region/victoria.webp" alt="Region scenery">
         </div>
         <div class="rc-header">
           <img id="rc-emblem" class="rc-emblem" src="assets/timo_emblems/victoria.webp" alt="Emblem">
           <div>
-            <h2 id="rc-title">วิกตอเรีย</h2>
+            <h2 id="rc-title">Victoria</h2>
             <div id="rc-sub" class="rc-sub">VICTORIA</div>
           </div>
         </div>
-        <p id="rc-desc" class="rc-desc" data-i18n="ui.map.desc_default">คลิกบนแผนที่เพื่อเลือกภูมิภาคเกิดบนเทอร์ร่า หรือกดสุ่มภูมิภาค</p>
+        <p id="rc-desc" class="rc-desc" data-i18n="ui.map.desc_default">Click a region on the map to choose your birthplace on Terra, or randomize.</p>
         <div class="rc-actions">
-          <button type="button" id="btn-born" class="btn-primary" style="width:100%;" data-i18n="ui.map.born_here">ถือกำเนิดที่นี่</button>
+          <button type="button" id="btn-born" class="btn-primary" style="width:100%;" data-i18n="ui.map.born_here">Born Here</button>
         </div>
       </aside>
     </section>
 
-    <section id="scr-life" class="scr" hidden aria-label="หน้าจำลองชีวิต">
+    <section id="scr-life" class="scr" hidden aria-label="Life Simulation Terminal">
       <div id="life-bg" aria-hidden="true"></div>
 
       <header class="life-top">
-        <nav class="ak-nav" aria-label="นำทางหลัก">
-          <button type="button" data-open-menu="settings" data-i18n="ui.topbar.menu">เมนู</button>
+        <nav class="ak-nav" aria-label="Main Navigation">
+          <button type="button" data-open-menu="settings" data-i18n="ui.topbar.menu">Menu</button>
         </nav>
 
         <div class="clock">
-          <span id="clk-age">0 ปี</span>
-          <span id="clk-year">ปีเทอร์ร่า 1096</span>
-          <span id="clk-stage">วัยทารก</span>
+          <span id="clk-age">Age 0</span>
+          <span id="clk-year">Terra 1096</span>
+          <span id="clk-stage">Infancy</span>
         </div>
 
         <div class="life-controls">
-          <div class="speed" role="group" aria-label="ความเร็วเวลา">
+          <div class="speed" role="group" aria-label="Simulation Speed">
             <button type="button" data-spd="1" class="on">1x</button>
             <button type="button" data-spd="3">3x</button>
             <button type="button" data-spd="10">10x</button>
             <button type="button" data-spd="30">30x</button>
           </div>
-          <button type="button" id="btn-pause" class="ctrl-btn" data-i18n="ui.life.pause">หยุด</button>
-          <button type="button" id="btn-auto" class="ctrl-btn" data-i18n="ui.life.auto">อัตโนมัติ</button>
-          <button type="button" id="btn-save-run" class="ctrl-btn" title="Save Run" aria-label="Save Run" style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="assets/icons/save_tape.webp" alt="Save" style="width:18px;height:18px;object-fit:contain;display:block;"></button>
+          <button type="button" id="btn-pause" class="ctrl-btn" data-i18n="ui.life.pause">Pause</button>
+          <button type="button" id="btn-auto" class="ctrl-btn" data-i18n="ui.life.auto">Auto</button>
+          <button type="button" id="btn-save-run" class="ctrl-btn" title="Save Run" aria-label="Save Run" style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="data:image/webp;base64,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" alt="Save" style="width:18px;height:18px;object-fit:contain;display:block;"></button>
         </div>
       </header>
 
       <div class="life-grid">
-        <aside class="id-pane" aria-label="ข้อมูลประจำตัว">
+        <aside class="id-pane" aria-label="Operator Profile">
           <div class="id-scroll">
             <div id="idcard"></div>
             <div class="peers-section">
-              <h3 class="peers-title" data-i18n="ui.life.bonds_title">FAMILY &amp; BONDS // ครอบครัวและคนใกล้ชิด</h3>
+              <h3 class="peers-title" data-i18n="ui.life.bonds_title">FAMILY &amp; BONDS</h3>
               <div id="peers-live"></div>
             </div>
           </div>
         </aside>
 
-        <main class="log-pane" aria-label="บันทึกเหตุการณ์ชีวิต">
+        <main class="log-pane" aria-label="Life Event Log">
           <div class="pane-h">
-            <span class="pane-h-title" data-i18n="ui.life.log_title">LIFE LOG // บันทึกชีวิต</span>
-            <span id="place-tag">เทอร์ร่า</span>
+            <span class="pane-h-title" data-i18n="ui.life.log_title">LIFE LOG</span>
+            <span id="place-tag">Terra</span>
           </div>
           <div class="yr-gauge"><i id="yr-bar"></i></div>
           <div id="log-scroll">
@@ -193,41 +193,41 @@
       </div>
     </section>
 
-    <section id="scr-end" class="scr" hidden aria-label="สรุปชีวิต">
+    <section id="scr-end" class="scr" hidden aria-label="Life Summary">
       <div id="end-bg" aria-hidden="true"></div>
       <div class="end-wrap">
         <div id="final"></div>
         <div class="end-actions">
-          <button type="button" id="btn-again" class="btn-primary" data-i18n="ui.end.again">เริ่มต้นชีวิตใหม่</button>
-          <button type="button" id="btn-quick-restart" class="btn-ghost" data-i18n="ui.end.quick_restart">เริ่มใหม่ด้วยบิลด์เดิม</button>
-          <button type="button" id="btn-shared" class="btn-ghost" data-i18n="ui.end.copy_log">คัดลอกบันทึกชีวิต</button>
-          <button type="button" class="btn-ghost" data-go="scr-home" data-i18n="ui.end.home">กลับหน้าแรก</button>
+          <button type="button" id="btn-again" class="btn-primary" data-i18n="ui.end.again">Start New Life</button>
+          <button type="button" id="btn-quick-restart" class="btn-ghost" data-i18n="ui.end.quick_restart">Quick Restart (Same Build)</button>
+          <button type="button" id="btn-shared" class="btn-ghost" data-i18n="ui.end.copy_log">Copy Life Log</button>
+          <button type="button" class="btn-ghost" data-go="scr-home" data-i18n="ui.end.home">Back to Home</button>
         </div>
       </div>
     </section>
 
-    <div id="pop" hidden role="dialog" aria-modal="true" aria-label="เหตุการณ์ตัดสินใจ">
+    <div id="pop" hidden role="dialog" aria-modal="true" aria-label="Decision Event">
       <div id="decision" hidden></div>
     </div>
 
-    <div id="menu" hidden role="dialog" aria-modal="true" aria-label="เมนูระบบและเกี่ยวกับ">
+    <div id="menu" hidden role="dialog" aria-modal="true" aria-label="System Settings and About">
       <div class="menu-box">
         <div class="menu-head">
           <div class="menu-tabs">
-            <button type="button" data-mtab="settings" class="on" data-i18n="ui.menu.tab_settings">ตั้งค่าระบบ</button>
-            <button type="button" data-mtab="about" data-i18n="ui.menu.tab_about">เกี่ยวกับ &amp; เครดิต</button>
+            <button type="button" data-mtab="settings" class="on" data-i18n="ui.menu.tab_settings">Settings</button>
+            <button type="button" data-mtab="about" data-i18n="ui.menu.tab_about">About &amp; Credits</button>
           </div>
-          <button type="button" id="menu-close" data-i18n="ui.menu.close">ปิด</button>
+          <button type="button" id="menu-close" data-i18n="ui.menu.close">Close</button>
         </div>
 
         <div class="menu-body">
           <div data-mpane="settings">
             <div class="setting-row">
-              <span data-i18n="ui.settings.language">ภาษา / Language</span>
-              <div class="ak-lang-switch" role="group" aria-label="สลับภาษา / Language / 言語 / 中文">
-                <button type="button" class="ak-lang-btn on" data-set-lang="th" aria-pressed="true">TH</button>
+              <span data-i18n="ui.settings.language">Language / ภาษา</span>
+              <div class="ak-lang-switch" role="group" aria-label="Language / สลับภาษา / 言語 / 中文">
+                <button type="button" class="ak-lang-btn" data-set-lang="th" aria-pressed="false">TH</button>
                 <span class="ak-lang-sep" aria-hidden="true">|</span>
-                <button type="button" class="ak-lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+                <button type="button" class="ak-lang-btn on" data-set-lang="en" aria-pressed="true">EN</button>
             <span class="ak-lang-sep" aria-hidden="true">|</span>
             <button type="button" class="ak-lang-btn" data-set-lang="jp" aria-pressed="false">JP</button>
             <span class="ak-lang-sep" aria-hidden="true">|</span>
@@ -238,15 +238,15 @@
               </div>
             </div>
             <div class="setting-row">
-              <label for="opt-mode" data-i18n="ui.settings.mode">โหมดเกม</label>
+              <label for="opt-mode" data-i18n="ui.settings.mode">Game Mode</label>
               <select id="opt-mode">
-                <option value="normal" data-i18n="ui.settings.mode_normal">ปกติ</option>
-                <option value="hard" data-i18n="ui.settings.mode_hard">เข้มข้น</option>
-                <option value="story" data-i18n="ui.settings.mode_story">เนื้อเรื่อง</option>
+                <option value="normal" data-i18n="ui.settings.mode_normal">Normal</option>
+                <option value="hard" data-i18n="ui.settings.mode_hard">Hard</option>
+                <option value="story" data-i18n="ui.settings.mode_story">Story</option>
               </select>
             </div>
             <div class="setting-row">
-              <label for="opt-auto" data-i18n="ui.settings.auto_choice">โหมดอัตโนมัติ</label>
+              <label for="opt-auto" data-i18n="ui.settings.auto_choice">Auto Mode</label>
               <select id="opt-auto">
                 <option value="off">Off (Manual)</option>
                 <option value="all">Auto All (Everything)</option>
@@ -256,107 +256,113 @@
               </select>
             </div>
             <div class="setting-row">
-              <label for="opt-glass" data-i18n="ui.settings.glass">พื้นหลัง UI</label>
+              <label for="opt-glass" data-i18n="ui.settings.glass">UI Backdrop</label>
               <select id="opt-glass">
-                <option value="clear" data-i18n="ui.settings.glass_clear">โปร่งใส</option>
-                <option value="balanced" selected data-i18n="ui.settings.glass_balanced">สมดุล</option>
-                <option value="solid" data-i18n="ui.settings.glass_solid">ทึบ (อ่านชัด)</option>
+                <option value="clear" data-i18n="ui.settings.glass_clear">Clear</option>
+                <option value="balanced" selected data-i18n="ui.settings.glass_balanced">Balanced</option>
+                <option value="solid" data-i18n="ui.settings.glass_solid">Solid</option>
               </select>
             </div>
             <div class="setting-row">
-              <label for="opt-font" data-i18n="ui.settings.font_scale">ขนาดตัวอักษร</label>
+              <label for="opt-font" data-i18n="ui.settings.font_scale">Font Size</label>
               <select id="opt-font">
-                <option value="sm" data-i18n="ui.settings.font_sm">เล็ก</option>
-                <option value="md" selected data-i18n="ui.settings.font_md">ปกติ</option>
-                <option value="lg" data-i18n="ui.settings.font_lg">ใหญ่</option>
+                <option value="sm" data-i18n="ui.settings.font_sm">Small</option>
+                <option value="md" selected data-i18n="ui.settings.font_md">Normal</option>
+                <option value="lg" data-i18n="ui.settings.font_lg">Large</option>
               </select>
             </div>
             <div class="setting-row">
-              <label for="opt-event-hint" data-i18n="ui.settings.event_hint">คำใบ้ตัวเลือก</label>
+              <label for="opt-event-hint" data-i18n="ui.settings.event_hint">Choice Hints</label>
               <input type="checkbox" id="opt-event-hint" checked>
             </div>
             <div class="setting-row">
-              <label for="opt-auto-pause" data-i18n="ui.settings.auto_pause">หยุดอัตโนมัติเมื่อวิกฤต</label>
+              <label for="opt-auto-pause" data-i18n="ui.settings.auto_pause">Auto-Pause on Crisis</label>
               <input type="checkbox" id="opt-auto-pause" checked>
             </div>
             <div class="setting-row">
-              <label for="opt-advisor-goal" data-i18n="ui.settings.advisor_goal">เป้าหมาย PRTS</label>
+              <label for="opt-advisor-goal" data-i18n="ui.settings.advisor_goal">PRTS Goal</label>
               <select id="opt-advisor-goal">
-                <option value="off" data-i18n="ui.settings.advisor_off">ปิด</option>
-                <option value="wealth" data-i18n="ui.settings.advisor_wealth">มั่งคั่ง (LMD)</option>
-                <option value="combat" data-i18n="ui.settings.advisor_combat">ต่อสู้ / รอดชีวิต</option>
-                <option value="scholar" data-i18n="ui.settings.advisor_scholar">วิชาการ / Arts</option>
-                <option value="career" data-i18n="ui.settings.advisor_career">อาชีพ / ชื่อเสียง</option>
+                <option value="off" data-i18n="ui.settings.advisor_off">Off</option>
+                <option value="wealth" data-i18n="ui.settings.advisor_wealth">Wealth (LMD)</option>
+                <option value="combat" data-i18n="ui.settings.advisor_combat">Combat / Survival</option>
+                <option value="scholar" data-i18n="ui.settings.advisor_scholar">Scholar / Arts</option>
+                <option value="career" data-i18n="ui.settings.advisor_career">Career / Fame</option>
               </select>
             </div>
             <div class="setting-row">
-              <label for="opt-fx" data-i18n="ui.settings.fx">แอนิเมชันหน้าจอ</label>
+              <label for="opt-fx" data-i18n="ui.settings.fx">Screen Animations</label>
               <input type="checkbox" id="opt-fx" checked>
             </div>
             <div class="setting-row">
-              <label for="opt-parallax" data-i18n="ui.settings.parallax">ฉากหลัง 2.5D</label>
+              <label for="opt-parallax" data-i18n="ui.settings.parallax">2.5D Background</label>
               <input type="checkbox" id="opt-parallax" checked>
             </div>
             <div class="setting-row">
-              <label for="opt-analytics" data-i18n="ui.settings.analytics">ส่งสถิติไม่ระบุตัวตน (ออนไลน์)</label>
+              <label for="opt-onboard" id="lbl-opt-onboard" data-i18n-skip="1">Interactive Tutorial (First-Run Guide)</label>
+              <span style="display:inline-flex;align-items:center;gap:8px;">
+                <button type="button" id="btn-replay-onboard" data-i18n-skip="1" class="btn-ghost" style="padding:3px 9px;font-size:11.5px;">Replay Tour</button>
+                <input type="checkbox" id="opt-onboard" checked>
+              </span>
+            </div>
+            <div class="setting-row">
+              <label for="opt-analytics" data-i18n="ui.settings.analytics">Anonymous Telemetry (Online)</label>
               <input type="checkbox" id="opt-analytics" checked>
             </div>
             <div class="setting-row" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);justify-content:flex-end;">
-              <button type="button" class="btn-ghost" data-go="scr-home" data-i18n="ui.end.home">กลับหน้าแรก</button>
+              <button type="button" class="btn-ghost" data-go="scr-home" data-i18n="ui.end.home">Back to Home</button>
             </div>
           </div>
 
           <div data-mpane="about" hidden>
             <div class="credit-card">
-              <h3 data-i18n="ui.credits.disclaimer_title">1. คำชี้แจงผลงานแฟนเมด Arknights (ไม่แสวงหากำไร)</h3>
+              <h3 data-i18n="ui.credits.disclaimer_title">1. Non-Profit Arknights Fan Project Disclaimer</h3>
               <p data-i18n-html="ui.credits.disclaimer_body">
-                เกมจำลองชีวิตนี้เป็นผลงานแฟนเมดที่ไม่เป็นทางการและไม่แสวงหากำไรใดๆ
-                สร้างขึ้นเพื่อความบันเทิงของแฟนเกม <strong>Arknights</strong> เท่านั้น
-                ลิขสิทธิ์ตัวละคร โลก เรื่องราว และเครื่องหมายการค้าทั้งหมดเป็นของ
-                <strong>Hypergryph / Studio Montagne / Yostar</strong>
+                This life simulator is an unofficial, non-profit fan work created solely for
+                <strong>Arknights</strong> fans. All characters, worldbuilding, lore, and trademarks belong to
+                <strong>Hypergryph / Studio Montagne / Yostar</strong>.
               </p>
             </div>
 
             <div class="credit-card">
-              <h3 data-i18n="ui.credits.inspiration_title">2. แรงบันดาลใจ</h3>
+              <h3 data-i18n="ui.credits.inspiration_title">2. Inspiration</h3>
               <p data-i18n-html="ui.credits.inspiration_body">
-                ได้แรงบันดาลใจจาก <strong>人生シミュレーター #テラ</strong>
+                Inspired by <strong>人生シミュレーター #テラ</strong>
                 (<a href="https://terra-lifesim.shoalbeat.com" target="_blank" rel="noopener noreferrer">terra-lifesim.shoalbeat.com</a>)
               </p>
             </div>
 
             <div class="credit-card">
-              <h3 data-i18n="ui.credits.sources_title">3. แหล่งอ้างอิงเนื้อเรื่อง ข้อมูลโลก และสื่อประกอบ</h3>
+              <h3 data-i18n="ui.credits.sources_title">3. Lore, Story, Icons &amp; Audio References</h3>
               <p data-i18n-html="ui.credits.sources_body">
-                ขอขอบคุณแหล่งอ้างอิง Lore ประวัติศาสตร์ เนื้อเรื่อง ไอคอน และดนตรีประกอบจาก
+                Special thanks to
                 <strong>Terra: A Journey</strong>,
                 <strong>Timo's Arknights Story Reader</strong>
                 (<a href="https://arknights.timo.beer" target="_blank" rel="noopener noreferrer">arknights.timo.beer</a>),
                 <strong>Arknights Wiki</strong>
-                (<a href="https://arknights.wiki.gg" target="_blank" rel="noopener noreferrer">arknights.wiki.gg</a>) / <strong>PRTS Wiki</strong>
-                และบทเพลงจาก <strong>Monster Siren Records (MSR)</strong>
+                (<a href="https://arknights.wiki.gg" target="_blank" rel="noopener noreferrer">arknights.wiki.gg</a>) / <strong>PRTS Wiki</strong>,
+                and music from <strong>Monster Siren Records (MSR)</strong>.
               </p>
             </div>
 
             <div class="credit-card">
-              <h3 data-i18n="ui.credits.dev_title">4. ผู้พัฒนาและเรียบเรียงเวอร์ชันภาษาไทย</h3>
+              <h3 data-i18n="ui.credits.dev_title">4. Developer</h3>
               <p data-i18n-html="ui.credits.dev_body">
-                ออกแบบ พัฒนา และเรียบเรียงเนื้อหาภาษาไทยโดย <strong>Manii222</strong>
+                Designed, developed, and localized by <strong>Manii222</strong>.
               </p>
             </div>
 
             <div class="credit-card">
-              <h3 data-i18n="ui.credits.support_title">5. สนับสนุนค่ากาแฟผู้พัฒนา</h3>
+              <h3 data-i18n="ui.credits.support_title">5. Support the Developer</h3>
               <p data-i18n-html="ui.credits.support_body">
-                ใครอยากช่วยค่ากาแฟผู้พัฒนา สามารถโดเนทได้ที่นี่:
+                If you enjoy the project and want to buy the developer a coffee:
                 <a href="https://sociabuzz.com/manii222/tribe" target="_blank" rel="noopener noreferrer">SociaBuzz (sociabuzz.com/manii222/tribe)</a>
               </p>
             </div>
 
             <div class="credit-card">
-              <h3 data-i18n="ui.credits.feedback_title">6. แจ้งบั๊กและส่งฟีดแบ็ก</h3>
+              <h3 data-i18n="ui.credits.feedback_title">6. Bug Reports &amp; Feedback</h3>
               <p data-i18n-html="ui.credits.feedback_body">
-                พบปัญหา แจ้งบั๊ก หรืออยากเสนอไอเดียเพิ่มเติม สามารถแจ้งได้ที่ Discord ของโปรเจกต์:
+                Found a bug or have ideas to share? Join the project Discord:
                 <a href="https://discord.gg/PeuQjUZqBs" target="_blank" rel="noopener noreferrer">Discord (discord.gg/PeuQjUZqBs)</a>
               </p>
             </div>
@@ -368,8 +374,13 @@
     <div id="toast" hidden role="status" aria-live="polite"></div>
   </div>
 
-  <script src="bundle_core.min.js?v=1.3.0"></script>
-  <script src="bundle_scenarios.min.js?v=1.3.0"></script>
+  <script src="bundle_assets_icons.min.js?v=1.3.1"></script>
+  <script src="bundle_assets_depth.min.js?v=1.3.1"></script>
+  <script src="bundle_assets_emblems.min.js?v=1.3.1"></script>
+  <script src="bundle_assets_wikia.min.js?v=1.3.1"></script>
+  <script src="bundle_i18n_en.min.js?v=1.3.1"></script>
+  <script src="bundle_core.min.js?v=1.3.1"></script>
+  <script src="bundle_scenarios.min.js?v=1.3.1"></script>
 
 </body>
 </html>

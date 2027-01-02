@@ -1043,7 +1043,9 @@ body.drag-moving #battle-viewport {
 .cmd-grid {
   display: grid;
   grid-template-columns: repeat(2, 168px);
-  grid-template-rows: repeat(2, 42px);
+  grid-auto-rows: 42px;
+  max-height: 92px;
+  overflow-y: auto;
   gap: 5px;
 }
 .cmd-grid.deck-pane { display: none; }
@@ -1056,6 +1058,13 @@ body.drag-moving #battle-viewport {
   justify-content: center;
 }
 .cmd-grid .cmd-btn.slot-hidden { display: none; }
+
+body.host-driven .cmd-btn[data-cmd],
+body.host-driven .cmd-btn[data-order],
+body.host-driven .cmd-btn[data-item],
+body.host-driven .qb-btn[data-basic]:not([data-host-bound="1"]) {
+  display: none !important;
+}
 
 .cmd-mech-badge {
   position: absolute;

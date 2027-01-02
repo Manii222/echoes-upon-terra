@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PRTS // Aegis Rim × BG3 Turn-Based Tactical Radar Prototype</title>
-  <link rel="stylesheet" href="css/tactical_combat.css?v=5.6.0">
+  <link rel="stylesheet" href="css/tactical_combat.css?v=5.7.2">
   <style>
     /* Unified Host-Driven Mode: Full-screen 100vw x 100vh 3D Tactical Radar + Antigravity Command Deck */
     body.host-driven .combo-queue-bar,
@@ -13,7 +13,11 @@
     body.host-driven #btn-reset-battle,
     body.host-driven a[href="index.html"],
     body.host-driven .result-modal,
-    body.host-driven .prts-header .header-left { display: none !important; }
+    body.host-driven .prts-header .header-left,
+    body.host-driven .cmd-btn[data-cmd],
+    body.host-driven .cmd-btn[data-order],
+    body.host-driven .cmd-btn[data-item],
+    body.host-driven .qb-btn[data-basic]:not([data-host-bound="1"]) { display: none !important; }
     body.host-driven .prts-header {
       position: fixed;
       top: 10px;
@@ -81,7 +85,7 @@
         <button id="btn-rot-right" class="prts-btn" title="Rotate Camera Right (Key D or Right-Click Drag)">↻</button>
       </div>
 
-      <button id="btn-mode-toggle" class="prts-btn mode-toggle" title="Toggle 3D Radar Icons / Full Chibi">
+      <button id="btn-mode-toggle" class="prts-btn mode-toggle" title="Toggle Tactical Radar / Full Chibi">
         <span class="mode-dot"></span>
         <span id="lbl-mode">Radar</span>
       </button>
@@ -220,7 +224,7 @@
             <select id="sel-comp-job" class="prts-select" style="width:100%; font-size:10.5px; padding:3px 5px;" title="Select Class (35)"></select>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
-            <select id="sel-comp-shape" class="prts-select" style="width:100%; font-size:10.5px; padding:3px 5px;" title="3D Pawn Silhouette">
+            <select id="sel-comp-shape" class="prts-select" style="width:100%; font-size:10.5px; padding:3px 5px;" title="Pawn Silhouette">
               <option value="female_cone">Female Cone</option>
               <option value="female_pyr">Female Pyramid</option>
               <option value="male_cone">Male Cone</option>
@@ -335,7 +339,7 @@
             <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/rail.webp" alt="">Rail</span>
             <span class="cmd-sub">Body-Block</span>
           </button>
-          <button class="cmd-btn atk" data-cmd="circle_aoe" data-ap="2" title="Overhead Orbital Arts (16 STA · Ignores frontline cover, 3D Circle AOE)">
+          <button class="cmd-btn atk" data-cmd="circle_aoe" data-ap="2" title="Overhead Orbital Arts (16 STA · Ignores frontline cover, Circle AOE)">
             <span class="cmd-ap-badge">2 AP</span>
             <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/orbital.webp" alt="">Orbital</span>
             <span class="cmd-sub">Arts AOE</span>
@@ -364,10 +368,10 @@
             <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/overwatch.webp" alt="">Overwatch</span>
             <span class="cmd-sub">1 AP · Intercept</span>
           </button>
-          <button class="cmd-btn" data-order="obelisk" title="Bonus Order (1 BA · 2 TP): Summon 3D Stone Obelisk for path block & cover">
+          <button class="cmd-btn" data-order="obelisk" title="Bonus Order (1 BA · 2 TP): Summon Stone Obelisk for path block & cover">
             <span class="cmd-ap-badge ba">1 BA · 2TP</span>
             <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/obelisk.webp" alt="">Obelisk</span>
-            <span class="cmd-sub">Bonus · 3D Cover</span>
+            <span class="cmd-sub">Bonus · Cover</span>
           </button>
           <button class="cmd-btn apex" data-order="allout" id="btn-order-allout" title="Squad Finisher (1 AP · 2 TP each): Coordinated full-squad strike">
             <span class="cmd-ap-badge tp">2TP×4</span>
@@ -393,7 +397,7 @@
             <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/guard.webp" alt="">Aegis Cap</span>
             <span class="cmd-sub">Bonus · +300 SHD</span>
           </button>
-          <button class="cmd-btn apex" data-item="flashbang" title="Main Action: Throw 3D AOE Flashbang inflicting Nervous Shock (1 AP)">
+          <button class="cmd-btn apex" data-item="flashbang" title="Main Action: Throw AOE Flashbang inflicting Nervous Shock (1 AP)">
             <span class="cmd-ap-badge stock" id="stk-flashbang">1 AP · ×1</span>
             <span class="cmd-title"><img class="cmd-ico" src="assets/icons/prts/flash_grenade.webp" alt="">Flashbang</span>
             <span class="cmd-sub">1 AP · AOE Shock</span>
@@ -436,6 +440,6 @@
   <script src="js/sys_combat_v2_core.js?v=1.2.0"></script>
   <script src="js/sys_combat_v2_skills.js?v=1.2.0"></script>
   <script src="js/sys_combat_v2_spatial_ai.js?v=1.1.0"></script>
-  <script src="js/tactical_combat.js?v=5.7.1"></script>
+  <script src="js/tactical_combat.js?v=5.7.2"></script>
 </body>
 </html>

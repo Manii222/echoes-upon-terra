@@ -1,4 +1,4 @@
-# Echoes upon Terra (v1.3.0)
+# Echoes upon Terra (v1.3.1)
 
 **Play Now (Free in Browser):** https://manii222.github.io/echoes-upon-terra/  
 **itch.io:** https://manii222.itch.io/echoes-upon-terra  
@@ -26,6 +26,7 @@
 - **Combat Balance:** Rebalanced operator classes and archetypes across solo and squad combat.
 
 ## Changelog
+- **v1.3.1 — Combat Hotfix:** Fixed combat issues and improved tactical battle stability.
 - **v1.3.0 — Major Update:** Tactical Radar combat, IS#2 Crimson Solitaire, PRTS Hall of Fame, mid-run saves, and combat balance.
 - **v1.2.0 — Major Update:**
   - **6-Language Support:** Added **Japanese (JP)**, **Simplified Chinese (简中)**, **Traditional Chinese (繁中)**, and **Korean (KR)** alongside English and Thai.
@@ -49,7 +50,8 @@ Thank you to everyone who has stepped onto the continent of Terra in **Echoes up
 - **v1.0.x — Post-Launch Polish & Multilingual Expansion ✅**
 - **v1.1.0 — Visuals Overhaul & Historical Eras ✅**
 - **v1.2.0 — 6-Stat Core, Careers, Combat Rework & 6-Language Field Manual ✅**
-- **v1.3.0 — Tactical Radar Combat, IS#2 Crimson Solitaire & PRTS Hall of Fame ✅ (Current Version)**
+- **v1.3.0 — Tactical Radar Combat, IS#2 Crimson Solitaire & PRTS Hall of Fame ✅**
+- **v1.3.1 — Combat Hotfix ✅ (Current Version)**
 - **Upcoming — Living World & Echoes System (Planned):**
   - **Living World & Memory:** Decisions made in one region ripple into others, with past deeds and reputation carrying over across runs.
   - **Asynchronous Echoes (Cross-Player & NG+ Encounters):** Upon a character's death, their Operator record can be uploaded so your own past characters—or other players' fallen Operators—may cross paths with you as encounters during the same era of Terra.

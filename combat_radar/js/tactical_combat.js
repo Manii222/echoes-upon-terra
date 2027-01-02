@@ -198,7 +198,7 @@ isPrimary:false,
 const STAGES={
 lungmen:{
 code:"CH-07-EX",name:"LUNGMEN OUTER RING",bannerTitle:"DECK DEFENSE",
-subtitle:"3D Isometric Radar (Q/E or Right-Drag to Orbit) · Click Inside Cyan Ring to Move (BG3)",
+subtitle:"Tactical Radar (Q/E or Right-Drag to Orbit) · Click Inside Cyan Ring to Move",
 threat:"HIGH",bg:"assets/stages/lungmen.webp",
 buildings:[
 {wx:-30,wy:-145,w:72,d:64,h:64,label:"TOWER A"},
@@ -270,7 +270,7 @@ intents:[{type:"phys",label:"⚔️ 260",desc:"⚔️ Flank Dash — Rush & Deal
 },
 kazdel:{
 code:"KZ-09-H",name:"KAZDEL RUINED SPIRE",bannerTitle:"SPIRE ASSAULT",
-subtitle:"3D Isometric Radar (Q/E or Right-Drag to Orbit) · Sarkaz Spire Pillars",
+subtitle:"Tactical Radar (Q/E or Right-Drag to Orbit) · Sarkaz Spire Pillars",
 threat:"EXTREME",bg:"assets/stages/kazdel.webp",
 buildings:[
 {wx:0,wy:0,w:64,d:64,h:86,label:"OBELISK"},
@@ -312,7 +312,7 @@ intents:[{type:"arts",label:"⚡ 280",desc:"⚡ Binding Hex — Long-Range 280 A
 },
 kazimierz:{
 code:"KM-05-A",name:"KAZIMIERZ GRAND ARENA",bannerTitle:"ARENA DUEL",
-subtitle:"3D Isometric Radar (Q/E or Right-Drag to Orbit) · Grand Arena Barriers",
+subtitle:"Tactical Radar (Q/E or Right-Drag to Orbit) · Grand Arena Barriers",
 threat:"HIGH",bg:"assets/stages/kazimierz.webp",
 buildings:[
 {wx:-30,wy:-165,w:96,d:40,h:42,label:"GATE N"},
@@ -353,7 +353,7 @@ intents:[{type:"phys",label:"⚔️ 295",desc:"⚔️ Lance Charge — Rush & De
 },
 kjerag:{
 code:"KJ-04-S",name:"KJERAG FROZEN PASS",bannerTitle:"FROST INTERCEPT",
-subtitle:"3D Isometric Radar (Q/E or Right-Drag to Orbit) · Karlan Glacial Crags",
+subtitle:"Tactical Radar (Q/E or Right-Drag to Orbit) · Karlan Glacial Crags",
 threat:"EXTREME",bg:"assets/stages/kjerag.webp",
 buildings:[
 {wx:-70,wy:-120,w:68,d:68,h:72,label:"CRAG A"},
@@ -2028,7 +2028,16 @@ const near=findNearestAlly(en);
 en.intentTargetId=near?near.id:null;
 }
 }
+function isFxEnabled(){
+try{
+if(window.TS&&window.TS.fx===false)return false;
+if(window.parent&&window.parent!==window&&window.parent.TS&&window.parent.TS.fx===false)return false;
+if(typeof localStorage!=="undefined"&&localStorage.getItem("ak_fx_mode")==="0")return false;
+}catch(_){}
+return true;
+}
 function spawnParticles(x,y,color,count=16,speed=260){
+if(!isFxEnabled())return;
 for(let i=0;i<count;i++){
 const a=Math.random()*Math.PI*2;
 const s=speed*(0.35+Math.random()*0.85);
@@ -2036,24 +2045,29 @@ vfx.particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-22,size:2.5+Math.rando
 }
 }
 function spawnSlash(x,y,angle,color="#38bdf8",scale=1.0){
+if(!isFxEnabled())return;
 vfx.slashes.push({x,y,angle,color,scale,life:0,maxLife:0.26});
 spawnParticles(x,y,color,14,240);
 }
 function spawnBeam(x1,y1,x2,y2,color="#a855f7",width=10){
+if(!isFxEnabled())return;
 vfx.beams.push({x1,y1,x2,y2,color,width,life:0,maxLife:0.3});
 vfx.rings.push({x:x2,y:y2,color,maxR:68,life:0,maxLife:0.36});
 spawnParticles(x2,y2,color,18,260);
 }
 function spawnRing(x,y,color="#10b981",maxR=78){
+if(!isFxEnabled())return;
 vfx.rings.push({x,y,color,maxR,life:0,maxLife:0.42});
 }
 function spawnTrail(wx1,wy1,wx2,wy2,color="#38bdf8"){
+if(!isFxEnabled())return;
 vfx.trails.push({wx1,wy1,wx2,wy2,color,life:0,maxLife:0.55});
 }
 function spawnPopup(x,y,text,color="#fff",sub=""){
 vfx.popups.push({x:x+(Math.random()-0.5)*18,y:y-34,text,sub,color,life:0,maxLife:0.9});
 }
 function triggerShake(color=null,alpha=0,hitStopMs=0){
+if(!isFxEnabled())return;
 els.viewport.classList.remove("screen-shake");
 void els.viewport.offsetWidth;
 els.viewport.classList.add("screen-shake");
@@ -2405,14 +2419,17 @@ scheduleHideIntelCard();
 els.squadBar.appendChild(btn);
 });
 }
+if(state.hostDriven){
+if(state.hostDeck)renderHostDeck(state.hostDeck);
+else clearPrototypeDeckForHost();
+}
 const sel=state.allies.find((a)=>a.id===state.selectedAllyId&&a.hp>0)||state.allies.find((a)=>a.hp>0);
 if(sel){
-els.selUnitImg.src=sel.portrait;
-els.selUnitName.textContent=`${sel.name} (${sel.role})`;
-els.selUnitMeta.textContent=`AP: ${sel.ap}/${sel.apMax} · MOV: ${Math.round(sel.movLeft)}m · RNG: ${sel.range}m`;
-els.selMoveFill.style.width=`${Math.max(0,Math.round((sel.movLeft/sel.movMax)*100))}%`;
-if(state.hostDriven&&state.hostDeck){
-renderHostDeck(state.hostDeck);
+if(els.selUnitImg)els.selUnitImg.src=sel.portrait;
+if(els.selUnitName)els.selUnitName.textContent=`${sel.name} (${sel.role||sel.cls||"Operator"})`;
+if(els.selUnitMeta)els.selUnitMeta.textContent=`AP: ${sel.ap}/${sel.apMax} · MOV: ${Math.round(sel.movLeft)}m · RNG: ${sel.range}m`;
+if(els.selMoveFill)els.selMoveFill.style.width=`${Math.max(0,Math.round((sel.movLeft/Math.max(1,sel.movMax))*100))}%`;
+if(state.hostDriven){
 }else if(!state.busy&&state.phase==="player"){
 const qTot=getQueuedTotals(sel.id);
 const remAp=Math.max(0,sel.ap-qTot.ap);
@@ -2545,7 +2562,7 @@ els.intelLockStatus.innerHTML=u.isEnemy
 const portraitUrl=u.portrait||(u.isEnemy?(ENEMY_PORTRAITS[u.icon]||ENEMY_PORTRAITS.heavy_defender):"assets/portraits/official/char_102_texas.webp");
 els.intelEmblem.innerHTML=`<img src="${portraitUrl}" alt="${u.name}">`;
 els.intelCode.textContent=u.code;
-els.intelTier.textContent=u.isEnemy?u.tier:u.role.toUpperCase();
+els.intelTier.textContent=u.isEnemy?(u.tier||"HOSTILE"):String(u.role||u.cls||"OPERATOR").toUpperCase();
 els.intelName.textContent=u.name;
 els.intelFaction.textContent=u.faction;
 els.intelHpVal.textContent=`${u.hp} / ${u.maxHp}`;
@@ -2651,7 +2668,7 @@ if(els.selCompSize)els.selCompSize.value=u.sizeOverride||"auto";
 if(els.selCompStatus)els.selCompStatus.value=u.impairment||"none";
 const hgTag=isOnHighGround(u)?" · ▲ HIGH GROUND (+15%)":"";
 if(els.compPartsReadout){
-els.compPartsReadout.textContent=`3D MODEL: ${(u.shape||"female_cone").toUpperCase()} · SCALE ${getUnitSizeScale(u).toFixed(2)}×${hgTag}`;
+els.compPartsReadout.textContent=`MODEL: ${(u.shape||"female_cone").toUpperCase()} · SCALE ${getUnitSizeScale(u).toFixed(2)}×${hgTag}`;
 }
 }
 }
@@ -2748,9 +2765,9 @@ state.buildings.push({wx:st.aoeAim.center.wx,wy:st.aoeAim.center.wy,w:54,d:54,h:
 const op=worldToScreen(st.aoeAim.center.wx,st.aoeAim.center.wy,12);
 if(window.PrtsSfx)window.PrtsSfx.playActionImpact("strike","weapon_hammer_v7");
 spawnRing(op.x,op.y,"#7dd3fc",68);
-spawnPopup(op.x,op.y,"OBELISK","#7dd3fc","3D COVER");
+spawnPopup(op.x,op.y,"OBELISK","#7dd3fc","COVER");
 refreshAllVisuals();
-setLog(_tl(`${sel.name} เสก Stone Obelisk 3D ลงสนาม (ขวางทางเดินและเป็นที่กำบัง 2 เทิร์น)`,`${sel.name} deployed 3D Stone Obelisk (blocks path & provides cover for 2 turns)`));
+setLog(_tl(`${sel.name} เสก Stone Obelisk ลงสนาม (ขวางทางเดินและเป็นที่กำบัง 2 เทิร์น)`,`${sel.name} deployed Stone Obelisk (blocks path & provides cover for 2 turns)`));
 return;
 }
 if(st.cmd==="flashbang"){
@@ -2995,9 +3012,9 @@ state.buildings.push({wx:pos.wx,wy:pos.wy,w:54,d:54,h:72,label:"OBELISK",tempTur
 const op=worldToScreen(pos.wx,pos.wy,12);
 if(window.PrtsSfx)window.PrtsSfx.playActionImpact("strike","weapon_hammer_v7");
 spawnRing(op.x,op.y,"#7dd3fc",68);
-spawnPopup(op.x,op.y,"OBELISK","#7dd3fc","3D COVER");
+spawnPopup(op.x,op.y,"OBELISK","#7dd3fc","COVER");
 refreshAllVisuals();
-setLog(_tl(`${sel.name} เสก Stone Obelisk 3D ลงสนาม (ขวางทางเดินและเป็นที่กำบัง 2 เทิร์น)`,`${sel.name} deployed 3D Stone Obelisk (blocks path & provides cover for 2 turns)`));
+setLog(_tl(`${sel.name} เสก Stone Obelisk ลงสนาม (ขวางทางเดินและเป็นที่กำบัง 2 เทิร์น)`,`${sel.name} deployed Stone Obelisk (blocks path & provides cover for 2 turns)`));
 return;
 }
 if(state.aimingAoe.cmd==="flashbang"){
@@ -3105,7 +3122,7 @@ state.aimingAoe={cmd,shape:sp.aoe.shape};
 const btn=document.querySelector(`.cmd-btn[data-cmd="${cmd}"]`);
 if(btn)btn.classList.add("aiming");
 if(window.PrtsSfx)window.PrtsSfx.playUiTick();
-setLog(_tl(`🎯 เล็ง ${sp.label} (${sp.aoe.shape.toUpperCase()}) — ลากเมาส์บนสนาม 3D แล้วคลิกซ้ายเพื่อเข้าคิวคอมโบ!`,`Aiming ${sp.label} (${sp.aoe.shape.toUpperCase()}) — Drag over 3D field and click to queue.`));
+setLog(_tl(`🎯 เล็ง ${sp.label} (${sp.aoe.shape.toUpperCase()}) — ลากเมาส์บนสนามแล้วคลิกซ้ายเพื่อเข้าคิวคอมโบ!`,`Aiming ${sp.label} (${sp.aoe.shape.toUpperCase()}) — Drag over the field and click to queue.`));
 }
 return;
 }
@@ -3126,7 +3143,7 @@ state.busy=true;state.phase="enemy";
 setButtonsDisabled(true);
 els.turnBadge.classList.add("enemy-phase");
 els.phaseLabel.textContent="HOSTILE PHASE";
-setLog(_tl("⚠️ HOSTILE PHASE — ศัตรูกำลังเคลื่อนพลบนสนาม 3D...","HOSTILE PHASE — Enemy units maneuvering..."));
+setLog(_tl("⚠️ HOSTILE PHASE — ศัตรูกำลังเคลื่อนพลบนสนาม...","HOSTILE PHASE — Enemy units maneuvering..."));
 for(const en of state.enemies.filter((e)=>e.hp>0)){
 const targetAlly=findNearestAlly(en);
 if(!targetAlly)break;
@@ -3272,7 +3289,7 @@ document.body.classList.remove("intro-playing");
 state.phase="player";state.busy=false;
 setButtonsDisabled(false);
 refreshAllVisuals();
-setLog(_tl(`OPERATION ${st.code} LIVE — กด Q/E หรือคลิกขวาค้างเพื่อหมุนสนาม 3D · คลิกในวงสีฟ้าเพื่อเดิน`,`OPERATION ${st.code} LIVE — Press A/D or right-drag to orbit · Click inside cyan ring to move.`));
+setLog(_tl(`OPERATION ${st.code} LIVE — กด Q/E หรือคลิกขวาค้างเพื่อหมุนสนาม · คลิกในวงสีฟ้าเพื่อเดิน`,`OPERATION ${st.code} LIVE — Press A/D or right-drag to orbit · Click inside cyan ring to move.`));
 }
 function showResult(victory){
 state.phase="ended";state.busy=true;
@@ -3345,6 +3362,7 @@ state.units=[];
 state.selectedAllyId=null;
 state.lockedTargetId=null;
 state.hoveredUnitId=null;
+if(!state.hostDeck)clearPrototypeDeckForHost();
 }else{
 state.allies=ALLY_ROSTER.map((a,i)=>({
 ...a,isEnemy:false,
@@ -3407,7 +3425,7 @@ if(els.selCompSize)ally.sizeOverride=els.selCompSize.value;
 if(els.selCompStatus)ally.impairment=els.selCompStatus.value;
 if(window.PrtsSfx)window.PrtsSfx.playUiTick();
 updateIntelPanel(ally);
-setLog(_tl(`🧬 อัปเดตหมาก 3D: ${ally.name} → ${ally.shape.toUpperCase()} · ${ally.race.toUpperCase()} · ${getUnitSizeScale(ally).toFixed(2)}×`,`Updated 3D pawn: ${ally.name} → ${ally.shape.toUpperCase()} · ${ally.race.toUpperCase()} · ${getUnitSizeScale(ally).toFixed(2)}×`));
+setLog(_tl(`🧬 อัปเดตหมาก: ${ally.name} → ${ally.shape.toUpperCase()} · ${ally.race.toUpperCase()} · ${getUnitSizeScale(ally).toFixed(2)}×`,`Updated pawn: ${ally.name} → ${ally.shape.toUpperCase()} · ${ally.race.toUpperCase()} · ${getUnitSizeScale(ally).toFixed(2)}×`));
 };
 els.selCompRace.addEventListener("change",applyModularChange);
 els.selCompJob.addEventListener("change",applyModularChange);
@@ -3909,8 +3927,11 @@ window.addEventListener("resize",resizeCanvases);
 async function boot(){
 resizeCanvases();
 bindEvents();
+if(state.hostDriven)clearPrototypeDeckForHost();
 await initChibiRig();
+if(!(state.hostDriven&&(state.allies.length||state.enemies.length))){
 loadStage(state.hostDriven?"open_steppe":"lungmen",!state.hostDriven);
+}
 requestAnimationFrame(animationLoop);
 }
 const PLAYER_SILHOUETTE_PORTRAIT="data:image/svg+xml;utf8,"+encodeURIComponent(
@@ -4062,7 +4083,8 @@ model,
 icon:isAlly?"vanguard":model,
 name:src.name||(isAlly?`Operator ${idx+1}`:`Hostile ${idx+1}`),
 faction:isAlly?"Deployed Squad":(isBoss?"High-Threat Boss":"Hostile Force"),
-cls:(src.cls||src.role||(isAlly?"Guard":"Enemy")).toUpperCase(),
+role:String(src.role||src.cls||(isAlly?"Operator":"Hostile")),
+cls:String(src.cls||src.role||(isAlly?"Guard":"Enemy")).toUpperCase(),
 wx:src.x!=null?src.x:(isAlly?-220:220),
 wy:src.y!=null?src.y:(-60+idx*55),
 hp:Math.max(0,Math.round(Number(src.hp!=null?src.hp:100))),
@@ -4151,8 +4173,12 @@ if(els.introMeta&&snap.arenaName)els.introMeta.textContent=snap.arenaName;
 if(typeof setLog==="function"&&payload.title)setLog(`OPERATION LIVE — ${payload.title}`);
 if(payload.hostDeck)state.hostDeck=payload.hostDeck;
 applyHostExtras(payload);
+if(state.hostDriven&&state.hostDeck)renderHostDeck(state.hostDeck);
 if(typeof renderUnits==="function")renderUnits();
 else if(typeof refreshAllVisuals==="function")refreshAllVisuals();
+}else if(state.hostDriven&&payload.hostDeck){
+state.hostDeck=payload.hostDeck;
+renderHostDeck(state.hostDeck);
 }
 }
 function findUnitBySourceId(srcId){
@@ -4203,6 +4229,19 @@ try{window.parent.postMessage({type:"PRTS_RADAR_HOST_ACTION",selector:String(sel
 function _escHtmlHost(s){
 return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
+function clearPrototypeDeckForHost(){
+const qbBar=document.getElementById("quick-basic-bar");
+if(qbBar){
+const moveBtn=document.getElementById("btn-move-mode");
+qbBar.innerHTML="";
+if(moveBtn)qbBar.appendChild(moveBtn);
+}
+["deck-skills","deck-orders","deck-items"].forEach((paneId)=>{
+const pane=document.getElementById(paneId);
+if(!pane)return;
+pane.innerHTML="";
+});
+}
 function renderHostDeck(deck){
 if(!deck||typeof deck!=="object")return;
 const hdr=deck.header||{};
@@ -4233,12 +4272,14 @@ const qbBar=document.getElementById("quick-basic-bar");
 if(qbBar&&Array.isArray(deck.quickBar)){
 const keys=["Z","X","C","V"];
 const basicMap=["normal","special","weapon_special","guard"];
+const moveBtn=document.getElementById("btn-move-mode");
 qbBar.innerHTML="";
 deck.quickBar.slice(0,4).forEach((item,idx)=>{
 const b=document.createElement("button");
 b.type="button";
 b.className=`qb-btn ${item.cls||"atk"}`;
 b.dataset.basic=basicMap[idx]||"normal";
+b.dataset.hostBound="1";
 b.disabled=!!item.disabled;
 if(item.title)b.title=item.title;
 const ico=item.icon||(idx===3?"guard":idx===2?"rail":idx===1?"leap":"strike");
@@ -4249,6 +4290,7 @@ if(!b.disabled&&item.selector)postHostAction(item.selector);
 });
 qbBar.appendChild(b);
 });
+if(moveBtn)qbBar.appendChild(moveBtn);
 }
 const renderPane=(paneId,list,emptyLabel)=>{
 const pane=document.getElementById(paneId);
@@ -4366,10 +4408,14 @@ playHostVfxQueue(payload.vfxEvents);
 }
 window.addEventListener("message",(ev)=>{
 if(!ev||!ev.data)return;
+try{
 if(ev.data.type==="PRTS_RADAR_LOAD_ENCOUNTER"){
 loadEncounterFromHost(ev.data.payload);
 }else if(ev.data.type==="PRTS_RADAR_SYNC_STATE"){
 syncStateFromHost(ev.data.payload);
+}
+}catch(err){
+if(typeof console!=="undefined"&&console.error)console.error("[PRTS_RADAR] message handler error:",err);
 }
 });
 window.PRTS_RADAR={
@@ -4387,6 +4433,7 @@ if(_urlParams.get("lang"))state.lang=_urlParams.get("lang");
 if(_urlParams.get("host_driven")==="1"){
 state.hostDriven=true;
 if(document.body)document.body.classList.add("host-driven");
+clearPrototypeDeckForHost();
 }
 if(_urlParams.get("embed")==="1"&&els.selStage){
 els.selStage.style.display="none";
@@ -4395,7 +4442,9 @@ boot().then(()=>{
 if(window.parent&&window.parent!==window){
 const notifyReady=()=>{try{window.parent.postMessage({type:"PRTS_RADAR_READY"},"*");}catch(_){}};
 notifyReady();
-setTimeout(()=>{if(state.hostDriven&&(!state.allies.length&&!state.enemies.length))notifyReady();},300);
+[250,750,1600,3000].forEach((ms)=>{
+setTimeout(()=>{if(state.hostDriven&&(!state.allies.length&&!state.enemies.length))notifyReady();},ms);
+});
 }
 });
 })();
